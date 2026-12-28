@@ -4,12 +4,12 @@ variable "keycloak_namespace" {
 }
 variable "app" {
   type = string
-  default = "keycloak"
+  default = "keycloak-mysql"
   description = "to be used in metadata"
 }
 variable "app_role" {
   type = string
-  default = "keycloak-backend"
+  default = "keycloak-mysql-backend"
   description = "to be used in metadata"
 }
 variable "keycloak_container" {}
@@ -22,7 +22,7 @@ variable "keycloak_container_port" {
 variable "keycloak_service_port" {
   type = number
   default = 8080
-  description = "port for the service of the keycloak."
+  description = "port for the service of the keycloak-mysql."
 }
 variable "jolokia_container_port" {
   type = number

@@ -1,6 +1,6 @@
 resource "kubernetes_stateful_set_v1" "keycloak-sso-deployment" {
   metadata {
-    name      = "keycloak"
+    name      = "keycloak-mysql"
     namespace = var.keycloak_namespace
     labels = {
       app  = var.app
@@ -8,7 +8,7 @@ resource "kubernetes_stateful_set_v1" "keycloak-sso-deployment" {
     }
   }
   spec {
-    service_name = "keycloak"
+    service_name = "keycloak-mysql"
     replicas = var.keycloak_replicas
     selector {
       match_labels = {
@@ -104,7 +104,7 @@ resource "kubernetes_stateful_set_v1" "keycloak-sso-deployment" {
             name  = "KC_DB_URL_HOST"
             value = var.mysql_database_ip
           }
-          # For edge TLS termination (Ingress/Load Balancer), run Keycloak over HTTP internally.
+          # For edge TLS termination (Ingress/Load Balancer), run keycloak-mysql over HTTP internally.
           env {
             name  = "KC_HTTP_ENABLED"
             value = "true"

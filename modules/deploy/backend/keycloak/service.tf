@@ -1,6 +1,6 @@
-resource "kubernetes_service" "keycloak-service" {
+resource "kubernetes_service" "keycloak-mysql-service" {
   metadata {
-    name      = "keycloak"
+    name      = "keycloak-mysql"
     namespace = var.keycloak_namespace
     annotations = {
       "networking.gke.io/load-balancer-type" = "Internal"

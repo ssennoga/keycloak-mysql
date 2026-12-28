@@ -1,4 +1,4 @@
-resource "kubernetes_stateful_set_v1" "keycloak-sso-deployment" {
+resource "kubernetes_stateful_set_v1" "keycloak-mysql-sso-deployment" {
   metadata {
     name      = "keycloak-mysql"
     namespace = var.keycloak_namespace
@@ -44,7 +44,7 @@ resource "kubernetes_stateful_set_v1" "keycloak-sso-deployment" {
         termination_grace_period_seconds = 900
         container {
           image             = "${var.keycloak_container}${var.keycloak_image_tag}"
-          name              = "keycloak-sso"
+          name              = "keycloak-mysql-sso"
           image_pull_policy = "Always"
           port {
             container_port = var.keycloak_container_port

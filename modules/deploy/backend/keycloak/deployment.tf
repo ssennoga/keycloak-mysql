@@ -83,8 +83,9 @@ resource "kubernetes_stateful_set_v1" "keycloak-mysql-sso-deployment" {
           env {
             # KC_DB_URL: jdbc:mysql://mysql-service:3306/keycloak # if mysql is running in the same cluster and we can use the service name to connect to it. But in our case, we are connecting to an external mysql db, so we need to use the ip address of the mysql db instead of the service name..
             # KC_DB_URL: jdbc:mysql://<host>:3306/keycloak
+            # KC_DB_URL: jdbc:mysql://${var.mysql_database_ip}:3306/${var.google_secret_manager_mysql_database_secret_data}?connectTimeout=10000&socketTimeout=30000
             name  = "KC_DB_URL"
-            value = "jdbc:mysql://${var.mysql_database_ip}:3306/${var.google_secret_manager_mysql_database_secret_data}?connectTimeout=10000&socketTimeout=30000"
+            value = "jdbc:mysql://${var.mysql_database_ip}:3306/keycloak?connectTimeout=10000&socketTimeout=30000"
           }
           env {
             name  = "KC_DB_USER"

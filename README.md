@@ -87,33 +87,38 @@ terraform init \
 
 ### [Initialize specific remote backend states](#initialize-with-specific-remote-backend-states)
 ```shell
-terraform init -reconfigure \
+terraform init -reconfigure \        
     -backend-config="bucket=ssensoft-dev-state-tf" \
-    -backend-config="prefix=deploy/keycloak"
-Initializing modules...
-
+    -backend-config="prefix=deployments/keycloak-mysql"
+```
+```shell
 Initializing the backend...
 
 Successfully configured the backend "gcs"! Terraform will automatically
 use this backend unless the backend configuration changes.
+Initializing modules...
 
 Initializing provider plugins...
-- Reusing previous version of hashicorp/google-beta from the dependency lock file
-- Reusing previous version of hashicorp/kubernetes from the dependency lock file
-- Reusing previous version of hashicorp/random from the dependency lock file
-- Reusing previous version of hashicorp/null from the dependency lock file
-- Reusing previous version of hashicorp/external from the dependency lock file
-- Reusing previous version of hashicorp/http from the dependency lock file
-- Reusing previous version of hashicorp/helm from the dependency lock file
-- Reusing previous version of hashicorp/google from the dependency lock file
-- Using previously-installed hashicorp/http v1.2.0
-- Using previously-installed hashicorp/helm v2.3.0
-- Using previously-installed hashicorp/google v3.64.0
-- Using previously-installed hashicorp/google-beta v3.64.0
-- Using previously-installed hashicorp/kubernetes v1.13.4
-- Using previously-installed hashicorp/random v3.4.3
-- Using previously-installed hashicorp/null v3.1.1
-- Using previously-installed hashicorp/external v2.2.2
+- Finding hashicorp/google versions matching "~> 3.64.0"...
+- Finding hashicorp/google-beta versions matching "~> 3.64.0"...
+- Finding hashicorp/kubernetes versions matching "~> 2.0"...
+- Finding hashicorp/http versions matching "~> 3.2.1"...
+- Finding hashicorp/helm versions matching "~> 2.8.0"...
+- Installing hashicorp/http v3.2.1...
+- Installed hashicorp/http v3.2.1 (signed by HashiCorp)
+- Installing hashicorp/helm v2.8.0...
+- Installed hashicorp/helm v2.8.0 (signed by HashiCorp)
+- Installing hashicorp/google v3.64.0...
+- Installed hashicorp/google v3.64.0 (signed by HashiCorp)
+- Installing hashicorp/google-beta v3.64.0...
+- Installed hashicorp/google-beta v3.64.0 (signed by HashiCorp)
+- Installing hashicorp/kubernetes v2.38.0...
+- Installed hashicorp/kubernetes v2.38.0 (signed by HashiCorp)
+
+Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
 
 Terraform has been successfully initialized!
 
@@ -157,1097 +162,35 @@ To format run command below in the folder with files you want to format
 ```shell
 terraform fmt
 ```
-```shell
-terraform plan -var="google_service_account=cicd-404@ssensoft-dev.iam.gserviceaccount.com" -var="project_id=ssensoft-dev" 
-```
-output:
 
-```shell
-data.google_service_account_access_token.default_sa_access_token: Reading...
-data.google_service_account_access_token.default_sa_access_token: Read complete after 1s [id=projects/-/serviceAccounts/cicd-404@ssensoft-dev.iam.gserviceaccount.com]
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_password_secret_name: Reading...
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_database_secret_name: Reading...
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_username_secret_name: Reading...
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.keycloak_admin_username_secret_name: Reading...
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.microcks_realm_sample: Reading...
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.keycloak_admin_password_secret_name: Reading...
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_password_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-postgresql-password/versions/1]
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.microcks_realm_sample: Read complete after 1s [id=projects/819780835284/secrets/microcks-realm-sample-json-dev/versions/1]
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.keycloak_admin_password_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-keycloak-admin-password/versions/1]
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_database_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-postgresql-database/versions/1]
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.keycloak_admin_username_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-keycloak-admin-username/versions/1]
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_username_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-postgresql-username/versions/1]
-
-Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
-  + create
-
-Terraform will perform the following actions:
-
-  # module.keycloak_deployer[0].kubernetes_service.keycloak-service will be created
-  + resource "kubernetes_service" "keycloak-service" {
-      + id                     = (known after apply)
-      + status                 = (known after apply)
-      + wait_for_load_balancer = true
-
-      + metadata {
-          + annotations      = {
-              + "networking.gke.io/load-balancer-type" = "Internal"
-            }
-          + generation       = (known after apply)
-          + name             = "keycloak"
-          + namespace        = "keycloak"
-          + resource_version = (known after apply)
-          + uid              = (known after apply)
-        }
-
-      + spec {
-          + allocate_load_balancer_node_ports = true
-          + cluster_ip                        = (known after apply)
-          + cluster_ips                       = (known after apply)
-          + external_traffic_policy           = (known after apply)
-          + health_check_node_port            = (known after apply)
-          + internal_traffic_policy           = (known after apply)
-          + ip_families                       = (known after apply)
-          + ip_family_policy                  = (known after apply)
-          + publish_not_ready_addresses       = false
-          + selector                          = {
-              + "app"  = "keycloak"
-              + "role" = "keycloak-backend"
-            }
-          + session_affinity                  = "None"
-          + type                              = "ClusterIP"
-
-          + port {
-              + node_port   = (known after apply)
-              + port        = 18080
-              + protocol    = "TCP"
-              + target_port = "8080"
-            }
-
-          + session_affinity_config {
-              + client_ip {
-                  + timeout_seconds = (known after apply)
-                }
-            }
-        }
-    }
-
-  # module.keycloak_deployer[0].kubernetes_stateful_set_v1.keycloak-sso-deployment will be created
-  + resource "kubernetes_stateful_set_v1" "keycloak-sso-deployment" {
-      + id               = (known after apply)
-      + wait_for_rollout = true
-
-      + metadata {
-          + generation       = (known after apply)
-          + labels           = {
-              + "app"  = "keycloak"
-              + "role" = "keycloak-backend"
-            }
-          + name             = "keycloak"
-          + namespace        = "keycloak"
-          + resource_version = (known after apply)
-          + uid              = (known after apply)
-        }
-
-      + spec {
-          + pod_management_policy  = (known after apply)
-          + replicas               = "1"
-          + revision_history_limit = (known after apply)
-          + service_name           = "keycloak"
-
-          + persistent_volume_claim_retention_policy {
-              + when_deleted = (known after apply)
-              + when_scaled  = (known after apply)
-            }
-
-          + selector {
-              + match_labels = {
-                  + "app"  = "keycloak"
-                  + "role" = "keycloak-backend"
-                }
-            }
-
-          + template {
-              + metadata {
-                  + generation       = (known after apply)
-                  + labels           = {
-                      + "app"  = "keycloak"
-                      + "role" = "keycloak-backend"
-                    }
-                  + name             = (known after apply)
-                  + resource_version = (known after apply)
-                  + uid              = (known after apply)
-                }
-
-              + spec {
-                  + automount_service_account_token  = true
-                  + dns_policy                       = "ClusterFirst"
-                  + enable_service_links             = true
-                  + host_ipc                         = false
-                  + host_network                     = false
-                  + host_pid                         = false
-                  + hostname                         = (known after apply)
-                  + node_name                        = (known after apply)
-                  + restart_policy                   = "Always"
-                  + scheduler_name                   = (known after apply)
-                  + service_account_name             = (known after apply)
-                  + share_process_namespace          = false
-                  + termination_grace_period_seconds = 900
-
-                  + container {
-                      + args                       = [
-                          + "start-dev --import-realm",
-                        ]
-                      + image                      = "quay.io/keycloak/keycloak:21.1.1"
-                      + image_pull_policy          = "Always"
-                      + name                       = "keycloak-image"
-                      + stdin                      = false
-                      + stdin_once                 = false
-                      + termination_message_path   = "/dev/termination-log"
-                      + termination_message_policy = (known after apply)
-                      + tty                        = false
-
-                      + env {
-                          + name  = "KEYCLOAK_ADMIN"
-                          + value = (sensitive)
-                        }
-                      + env {
-                          + name  = "KEYCLOAK_ADMIN_PASSWORD"
-                          + value = (sensitive)
-                        }
-                      + env {
-                          + name  = "KEYCLOAK_IMPORT"
-                          + value = "/opt/keycloak/data/import/microcks-realm-sample.json"
-                        }
-                      + env {
-                          + name  = "KC_HOSTNAME_ADMIN_URL"
-                          + value = "https://keycloak.uraccess.com"
-                        }
-                      + env {
-                          + name  = "KC_HOSTNAME_URL"
-                          + value = "https://keycloak.uraccess.com"
-                        }
-                      + env {
-                          + name = "INTERNAL_POD_IP"
-
-                          + value_from {
-
-                              + field_ref {
-                                  + api_version = "v1"
-                                  + field_path  = "status.podIP"
-                                }
-                            }
-                        }
-                      + env {
-                          + name  = "OPERATING_MODE"
-                          + value = "clustered"
-                        }
-                      + env {
-                          + name  = "KC_DB"
-                          + value = "postgres"
-                        }
-                      + env {
-                          + name  = "KC_DB_USER"
-                          + value = (sensitive)
-                        }
-                      + env {
-                          + name  = "KC_DB_PASSWORD"
-                          + value = (sensitive)
-                        }
-                      + env {
-                          + name  = "KC_DB_PASSWORD"
-                          + value = (sensitive)
-                        }
-                      + env {
-                          + name  = "KC_DB_URL_HOST"
-                          + value = "1.0.0.0"
-                        }
-                      + env {
-                          + name  = "KC_PROXY"
-                          + value = "edge"
-                        }
-
-                      + port {
-                          + container_port = 8080
-                          + protocol       = "TCP"
-                        }
-                      + port {
-                          + container_port = 8778
-                          + protocol       = "TCP"
-                        }
-
-                      + resources {
-                          + limits   = {
-                              + "cpu"    = "1000m"
-                              + "memory" = "1Gi"
-                            }
-                          + requests = {
-                              + "cpu"    = "500m"
-                              + "memory" = "768Mi"
-                            }
-                        }
-
-                      + security_context {
-                          + allow_privilege_escalation = true
-                          + privileged                 = false
-                          + read_only_root_filesystem  = false
-                        }
-
-                      + volume_mount {
-                          + mount_path        = "/opt/keycloak/data/import"
-                          + mount_propagation = "None"
-                          + name              = "keycloak-volume"
-                          + read_only         = false
-                        }
-                    }
-
-                  + image_pull_secrets {
-                      + name = (known after apply)
-                    }
-
-                  + readiness_gate {
-                      + condition_type = (known after apply)
-                    }
-
-                  + volume {
-                      + name = "keycloak-volume"
-
-                      + secret {
-                          + default_mode = "0644"
-                          + secret_name  = "keycloak-realm-sample-json-dev"
-
-                          + items {
-                              + key  = "microcks-realm-sample.json"
-                              + path = "microcks-realm-sample.json"
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-  # module.postgresql_deployer[0].kubernetes_service.keycloak_postgresql-service will be created
-  + resource "kubernetes_service" "keycloak_postgresql-service" {
-      + id                     = (known after apply)
-      + status                 = (known after apply)
-      + wait_for_load_balancer = true
-
-      + metadata {
-          + annotations      = {
-              + "networking.gke.io/load-balancer-type" = "Internal"
-            }
-          + generation       = (known after apply)
-          + name             = "postgresql"
-          + namespace        = "keycloak"
-          + resource_version = (known after apply)
-          + uid              = (known after apply)
-        }
-
-      + spec {
-          + allocate_load_balancer_node_ports = true
-          + cluster_ip                        = (known after apply)
-          + cluster_ips                       = (known after apply)
-          + external_traffic_policy           = (known after apply)
-          + health_check_node_port            = (known after apply)
-          + internal_traffic_policy           = (known after apply)
-          + ip_families                       = (known after apply)
-          + ip_family_policy                  = (known after apply)
-          + publish_not_ready_addresses       = false
-          + selector                          = {
-              + "app"  = "keycloak"
-              + "role" = "keycloak-backend"
-            }
-          + session_affinity                  = "None"
-          + type                              = "ClusterIP"
-
-          + port {
-              + node_port   = (known after apply)
-              + port        = 5432
-              + protocol    = "TCP"
-              + target_port = "5432"
-            }
-
-          + session_affinity_config {
-              + client_ip {
-                  + timeout_seconds = (known after apply)
-                }
-            }
-        }
-    }
-
-  # module.postgresql_deployer[0].kubernetes_stateful_set_v1.keycloak-postgresql-deployment will be created
-  + resource "kubernetes_stateful_set_v1" "keycloak-postgresql-deployment" {
-      + id               = (known after apply)
-      + wait_for_rollout = true
-
-      + metadata {
-          + generation       = (known after apply)
-          + labels           = {
-              + "app"  = "keycloak"
-              + "role" = "keycloak-backend"
-            }
-          + name             = "postgresql"
-          + namespace        = "keycloak"
-          + resource_version = (known after apply)
-          + uid              = (known after apply)
-        }
-
-      + spec {
-          + pod_management_policy  = (known after apply)
-          + replicas               = "1"
-          + revision_history_limit = (known after apply)
-          + service_name           = "postgresql"
-
-          + persistent_volume_claim_retention_policy {
-              + when_deleted = (known after apply)
-              + when_scaled  = (known after apply)
-            }
-
-          + selector {
-              + match_labels = {
-                  + "app"  = "keycloak"
-                  + "role" = "keycloak-backend"
-                }
-            }
-
-          + template {
-              + metadata {
-                  + generation       = (known after apply)
-                  + labels           = {
-                      + "app"  = "keycloak"
-                      + "role" = "keycloak-backend"
-                    }
-                  + name             = (known after apply)
-                  + resource_version = (known after apply)
-                  + uid              = (known after apply)
-                }
-
-              + spec {
-                  + automount_service_account_token  = true
-                  + dns_policy                       = "ClusterFirst"
-                  + enable_service_links             = true
-                  + host_ipc                         = false
-                  + host_network                     = false
-                  + host_pid                         = false
-                  + hostname                         = (known after apply)
-                  + node_name                        = (known after apply)
-                  + restart_policy                   = "Always"
-                  + scheduler_name                   = (known after apply)
-                  + service_account_name             = (known after apply)
-                  + share_process_namespace          = false
-                  + termination_grace_period_seconds = 60
-
-                  + container {
-                      + image                      = "centos/postgresql-95-centos7:latest"
-                      + image_pull_policy          = "IfNotPresent"
-                      + name                       = "postgresql-image"
-                      + stdin                      = false
-                      + stdin_once                 = false
-                      + termination_message_path   = "/dev/termination-log"
-                      + termination_message_policy = (known after apply)
-                      + tty                        = false
-
-                      + env {
-                          + name  = "POSTGRESQL_DATABASE"
-                          + value = (sensitive)
-                        }
-                      + env {
-                          + name  = "POSTGRESQL_USER"
-                          + value = (sensitive)
-                        }
-                      + env {
-                          + name  = "POSTGRESQL_PASSWORD"
-                          + value = (sensitive)
-                        }
-                      + env {
-                          + name  = "POSTGRESQL_MAX_CONNECTIONS"
-                          + value = "100"
-                        }
-                      + env {
-                          + name  = "POSTGRESQL_SHARED_BUFFERS"
-                          + value = "12MB"
-                        }
-
-                      + liveness_probe {
-                          + failure_threshold     = 3
-                          + initial_delay_seconds = 30
-                          + period_seconds        = 10
-                          + success_threshold     = 1
-                          + timeout_seconds       = 1
-
-                          + tcp_socket {
-                              + port = "5432"
-                            }
-                        }
-
-                      + port {
-                          + container_port = 5432
-                          + protocol       = "TCP"
-                        }
-
-                      + readiness_probe {
-                          + failure_threshold     = 3
-                          + initial_delay_seconds = 5
-                          + period_seconds        = 10
-                          + success_threshold     = 1
-                          + timeout_seconds       = 1
-
-                          + exec {
-                              + command = [
-                                  + "/bin/sh",
-                                  + "-i",
-                                  + "-c",
-                                  + "psql 127.0.0.1 -U keycloak -q -d keycloak -c SELECT 1",
-                                ]
-                            }
-                        }
-
-                      + resources {
-                          + limits   = {
-                              + "cpu"    = "1000m"
-                              + "memory" = "1Gi"
-                            }
-                          + requests = {
-                              + "cpu"    = "500m"
-                              + "memory" = "768Mi"
-                            }
-                        }
-
-                      + volume_mount {
-                          + mount_path        = "/var/lib/pgsql/data"
-                          + mount_propagation = "None"
-                          + name              = "keycloak-postgresql-data"
-                          + read_only         = false
-                        }
-                    }
-
-                  + image_pull_secrets {
-                      + name = (known after apply)
-                    }
-
-                  + readiness_gate {
-                      + condition_type = (known after apply)
-                    }
-
-                  + security_context {
-                      + fs_group     = "26"
-                      + run_as_group = "26"
-                      + run_as_user  = "26"
-                    }
-
-                  + volume {
-                      + name = "keycloak-postgresql-data"
-
-                      + persistent_volume_claim {
-                          + claim_name = "keycloak-postgresql-rw-once-persistent-volume-claim"
-                          + read_only  = false
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-  # module.secret_manager_microcks_file_creator_secret[0].kubernetes_secret.json_files will be created
-  + resource "kubernetes_secret" "json_files" {
-      + data                           = (sensitive value)
-      + id                             = (known after apply)
-      + type                           = "Opaque"
-      + wait_for_service_account_token = true
-
-      + metadata {
-          + generation       = (known after apply)
-          + name             = "microcks-realm-sample-json-dev"
-          + namespace        = "microcks"
-          + resource_version = (known after apply)
-          + uid              = (known after apply)
-        }
-    }
-
-Plan: 5 to add, 0 to change, 0 to destroy.
-
-Changes to Outputs:
-  + keycloak_deployed                                           = []
-  + kubernetes_microcks_realm_sample_secret_creator_secret_name = (sensitive value)
-  + postgresql_deployed                                         = []
-  + secret_manager_microcks_json_data_creator                   = (sensitive value)
-  + secret_manager_progresql_setup                              = (sensitive value)
-```
-### [Deploy Postgresql Only](#deploy-only-postgresql)
+### [Deploy Mysql Only](#deploy-only-mysql)
 It is better to decouple the systems and deploy one at a time so that things like databases are ready when accessed by other services.
 
 ```shell
 terraform plan -var="google_service_account=cicd-404@ssensoft-dev.iam.gserviceaccount.com" -var="project_id=ssensoft-dev"  
-data.google_service_account_access_token.default_sa_access_token: Reading...
-data.google_service_account_access_token.default_sa_access_token: Read complete after 1s [id=projects/-/serviceAccounts/cicd-404@ssensoft-dev.iam.gserviceaccount.com]
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.keycloak_admin_username_secret_name: Reading...
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_password_secret_name: Reading...
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.keycloak_admin_password_secret_name: Reading...
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_username_secret_name: Reading...
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.microcks_realm_sample: Reading...
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_database_secret_name: Reading...
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.keycloak_admin_password_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-keycloak-admin-password/versions/1]
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_username_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-postgresql-username/versions/1]
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.microcks_realm_sample: Read complete after 1s [id=projects/819780835284/secrets/keycloak-realm-sample-json-dev/versions/1]
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_password_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-postgresql-password/versions/2]
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_database_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-postgresql-database/versions/1]
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.keycloak_admin_username_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-keycloak-admin-username/versions/1]
-module.secret_manager_microcks_file_creator_secret[0].kubernetes_secret.json_files: Refreshing state... [id=keycloak/keycloak-realm-sample-json-dev]
-
-Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
-  + create
-
-Terraform will perform the following actions:
-
-  # module.postgresql_deployer[0].kubernetes_service.keycloak_postgresql-service will be created
-  + resource "kubernetes_service" "keycloak_postgresql-service" {
-      + id                     = (known after apply)
-      + status                 = (known after apply)
-      + wait_for_load_balancer = true
-
-      + metadata {
-          + annotations      = {
-              + "networking.gke.io/load-balancer-type" = "Internal"
-            }
-          + generation       = (known after apply)
-          + name             = "postgresql"
-          + namespace        = "keycloak"
-          + resource_version = (known after apply)
-          + uid              = (known after apply)
-        }
-
-      + spec {
-          + allocate_load_balancer_node_ports = true
-          + cluster_ip                        = (known after apply)
-          + cluster_ips                       = (known after apply)
-          + external_traffic_policy           = (known after apply)
-          + health_check_node_port            = (known after apply)
-          + internal_traffic_policy           = (known after apply)
-          + ip_families                       = (known after apply)
-          + ip_family_policy                  = (known after apply)
-          + publish_not_ready_addresses       = false
-          + selector                          = {
-              + "app"  = "postgresql"
-              + "role" = "postgresql-backend"
-            }
-          + session_affinity                  = "None"
-          + type                              = "ClusterIP"
-
-          + port {
-              + node_port   = (known after apply)
-              + port        = 5432
-              + protocol    = "TCP"
-              + target_port = "5432"
-            }
-
-          + session_affinity_config {
-              + client_ip {
-                  + timeout_seconds = (known after apply)
-                }
-            }
-        }
-    }
-
-  # module.postgresql_deployer[0].kubernetes_stateful_set_v1.keycloak-postgresql-deployment will be created
-  + resource "kubernetes_stateful_set_v1" "keycloak-postgresql-deployment" {
-      + id               = (known after apply)
-      + wait_for_rollout = true
-
-      + metadata {
-          + generation       = (known after apply)
-          + labels           = {
-              + "app"  = "postgresql"
-              + "role" = "postgresql-backend"
-            }
-          + name             = "postgresql"
-          + namespace        = "keycloak"
-          + resource_version = (known after apply)
-          + uid              = (known after apply)
-        }
-
-      + spec {
-          + pod_management_policy  = (known after apply)
-          + replicas               = "1"
-          + revision_history_limit = (known after apply)
-          + service_name           = "postgresql"
-
-          + persistent_volume_claim_retention_policy {
-              + when_deleted = (known after apply)
-              + when_scaled  = (known after apply)
-            }
-
-          + selector {
-              + match_labels = {
-                  + "app"  = "postgresql"
-                  + "role" = "postgresql-backend"
-                }
-            }
-
-          + template {
-              + metadata {
-                  + generation       = (known after apply)
-                  + labels           = {
-                      + "app"  = "postgresql"
-                      + "role" = "postgresql-backend"
-                    }
-                  + name             = (known after apply)
-                  + resource_version = (known after apply)
-                  + uid              = (known after apply)
-                }
-
-              + spec {
-                  + automount_service_account_token  = true
-                  + dns_policy                       = "ClusterFirst"
-                  + enable_service_links             = true
-                  + host_ipc                         = false
-                  + host_network                     = false
-                  + host_pid                         = false
-                  + hostname                         = (known after apply)
-                  + node_name                        = (known after apply)
-                  + restart_policy                   = "Always"
-                  + scheduler_name                   = (known after apply)
-                  + service_account_name             = (known after apply)
-                  + share_process_namespace          = false
-                  + termination_grace_period_seconds = 60
-
-                  + affinity {
-                      + node_affinity {
-
-                          + required_during_scheduling_ignored_during_execution {
-                              + node_selector_term {
-                                  + match_expressions {
-                                      + key      = "topology.kubernetes.io/zone"
-                                      + operator = "NotIn"
-                                      + values   = [
-                                          + "us-central1-f",
-                                        ]
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                  + container {
-                      + image                      = "centos/postgresql-95-centos7:latest"
-                      + image_pull_policy          = "IfNotPresent"
-                      + name                       = "keycloak-postgresql"
-                      + stdin                      = false
-                      + stdin_once                 = false
-                      + termination_message_path   = "/dev/termination-log"
-                      + termination_message_policy = (known after apply)
-                      + tty                        = false
-
-                      + env {
-                          + name  = "POSTGRESQL_DATABASE"
-                          + value = (sensitive)
-                        }
-                      + env {
-                          + name  = "POSTGRESQL_USER"
-                          + value = (sensitive)
-                        }
-                      + env {
-                          + name  = "POSTGRESQL_PASSWORD"
-                          + value = (sensitive)
-                        }
-                      + env {
-                          + name  = "POSTGRESQL_MAX_CONNECTIONS"
-                          + value = "100"
-                        }
-                      + env {
-                          + name  = "POSTGRESQL_SHARED_BUFFERS"
-                          + value = "12MB"
-                        }
-
-                      + liveness_probe {
-                          + failure_threshold     = 3
-                          + initial_delay_seconds = 30
-                          + period_seconds        = 10
-                          + success_threshold     = 1
-                          + timeout_seconds       = 1
-
-                          + tcp_socket {
-                              + port = "5432"
-                            }
-                        }
-
-                      + port {
-                          + container_port = 5432
-                          + protocol       = "TCP"
-                        }
-
-                      + readiness_probe {
-                          + failure_threshold     = 3
-                          + initial_delay_seconds = 5
-                          + period_seconds        = 10
-                          + success_threshold     = 1
-                          + timeout_seconds       = 1
-
-                          + exec {
-                              + command = [
-                                  + "/bin/sh",
-                                  + "-i",
-                                  + "-c",
-                                  + "psql 127.0.0.1 -U keycloak -q -d keycloak -c SELECT 1",
-                                ]
-                            }
-                        }
-
-                      + resources {
-                          + limits   = (known after apply)
-                          + requests = (known after apply)
-                        }
-
-                      + volume_mount {
-                          + mount_path        = "/var/lib/pgsql/data"
-                          + mount_propagation = "None"
-                          + name              = "keycloak-postgresql-data"
-                          + read_only         = false
-                        }
-                    }
-
-                  + image_pull_secrets {
-                      + name = (known after apply)
-                    }
-
-                  + readiness_gate {
-                      + condition_type = (known after apply)
-                    }
-
-                  + security_context {
-                      + fs_group     = "26"
-                      + run_as_group = "26"
-                      + run_as_user  = "26"
-                    }
-
-                  + volume {
-                      + name = "keycloak-postgresql-data"
-
-                      + persistent_volume_claim {
-                          + claim_name = "keycloak-postgresql-rw-once-persistent-volume-claim"
-                          + read_only  = false
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-Plan: 2 to add, 0 to change, 0 to destroy.
 ```
-### [Postgresql Deployed](#postgresql-deployed)
+output:
 ```shell
-ssensoft002@ssensoft002-mac keycloak % terraform apply -var="google_service_account=cicd-404@ssensoft-dev.iam.gserviceaccount.com" -var="project_id=ssensoft-dev" 
-data.google_service_account_access_token.default_sa_access_token: Reading...
-data.google_service_account_access_token.default_sa_access_token: Read complete after 1s [id=projects/-/serviceAccounts/cicd-404@ssensoft-dev.iam.gserviceaccount.com]
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.microcks_realm_sample: Reading...
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_password_secret_name: Reading...
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.keycloak_admin_username_secret_name: Reading...
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.keycloak_admin_password_secret_name: Reading...
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_database_secret_name: Reading...
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_username_secret_name: Reading...
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.keycloak_admin_username_secret_name: Read complete after 0s [id=projects/819780835284/secrets/uraccess-keycloak-admin-username/versions/1]
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.keycloak_admin_password_secret_name: Read complete after 0s [id=projects/819780835284/secrets/uraccess-keycloak-admin-password/versions/1]
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_database_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-postgresql-database/versions/1]
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_password_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-postgresql-password/versions/2]
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.microcks_realm_sample: Read complete after 1s [id=projects/819780835284/secrets/keycloak-realm-sample-json-dev/versions/1]
-module.secret_manager_microcks_file_creator_secret[0].kubernetes_secret.json_files: Refreshing state... [id=keycloak/keycloak-realm-sample-json-dev]
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_username_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-postgresql-username/versions/1]
-
-Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
-  + create
-
-Terraform will perform the following actions:
-
-  # module.postgresql_deployer[0].kubernetes_service.keycloak_postgresql-service will be created
-  + resource "kubernetes_service" "keycloak_postgresql-service" {
-      + id                     = (known after apply)
-      + status                 = (known after apply)
-      + wait_for_load_balancer = true
-
-      + metadata {
-          + annotations      = {
-              + "networking.gke.io/load-balancer-type" = "Internal"
-            }
-          + generation       = (known after apply)
-          + name             = "postgresql"
-          + namespace        = "keycloak"
-          + resource_version = (known after apply)
-          + uid              = (known after apply)
-        }
-
-      + spec {
-          + allocate_load_balancer_node_ports = true
-          + cluster_ip                        = (known after apply)
-          + cluster_ips                       = (known after apply)
-          + external_traffic_policy           = (known after apply)
-          + health_check_node_port            = (known after apply)
-          + internal_traffic_policy           = (known after apply)
-          + ip_families                       = (known after apply)
-          + ip_family_policy                  = (known after apply)
-          + publish_not_ready_addresses       = false
-          + selector                          = {
-              + "app"  = "postgresql"
-              + "role" = "postgresql-backend"
-            }
-          + session_affinity                  = "None"
-          + type                              = "ClusterIP"
-
-          + port {
-              + node_port   = (known after apply)
-              + port        = 5432
-              + protocol    = "TCP"
-              + target_port = "5432"
-            }
-
-          + session_affinity_config {
-              + client_ip {
-                  + timeout_seconds = (known after apply)
-                }
-            }
-        }
-    }
-
-  # module.postgresql_deployer[0].kubernetes_stateful_set_v1.keycloak-postgresql-deployment will be created
-  + resource "kubernetes_stateful_set_v1" "keycloak-postgresql-deployment" {
-      + id               = (known after apply)
-      + wait_for_rollout = true
-
-      + metadata {
-          + generation       = (known after apply)
-          + labels           = {
-              + "app"  = "postgresql"
-              + "role" = "postgresql-backend"
-            }
-          + name             = "postgresql"
-          + namespace        = "keycloak"
-          + resource_version = (known after apply)
-          + uid              = (known after apply)
-        }
-
-      + spec {
-          + pod_management_policy  = (known after apply)
-          + replicas               = "1"
-          + revision_history_limit = (known after apply)
-          + service_name           = "postgresql"
-
-          + persistent_volume_claim_retention_policy {
-              + when_deleted = (known after apply)
-              + when_scaled  = (known after apply)
-            }
-
-          + selector {
-              + match_labels = {
-                  + "app"  = "postgresql"
-                  + "role" = "postgresql-backend"
-                }
-            }
-
-          + template {
-              + metadata {
-                  + generation       = (known after apply)
-                  + labels           = {
-                      + "app"  = "postgresql"
-                      + "role" = "postgresql-backend"
-                    }
-                  + name             = (known after apply)
-                  + resource_version = (known after apply)
-                  + uid              = (known after apply)
-                }
-
-              + spec {
-                  + automount_service_account_token  = true
-                  + dns_policy                       = "ClusterFirst"
-                  + enable_service_links             = true
-                  + host_ipc                         = false
-                  + host_network                     = false
-                  + host_pid                         = false
-                  + hostname                         = (known after apply)
-                  + node_name                        = (known after apply)
-                  + restart_policy                   = "Always"
-                  + scheduler_name                   = (known after apply)
-                  + service_account_name             = (known after apply)
-                  + share_process_namespace          = false
-                  + termination_grace_period_seconds = 60
-
-                  + affinity {
-                      + node_affinity {
-
-                          + required_during_scheduling_ignored_during_execution {
-                              + node_selector_term {
-                                  + match_expressions {
-                                      + key      = "topology.kubernetes.io/zone"
-                                      + operator = "NotIn"
-                                      + values   = [
-                                          + "us-central1-f",
-                                        ]
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                  + container {
-                      + image                      = "centos/postgresql-95-centos7:latest"
-                      + image_pull_policy          = "IfNotPresent"
-                      + name                       = "keycloak-postgresql"
-                      + stdin                      = false
-                      + stdin_once                 = false
-                      + termination_message_path   = "/dev/termination-log"
-                      + termination_message_policy = (known after apply)
-                      + tty                        = false
-
-                      + env {
-                          + name  = "POSTGRESQL_DATABASE"
-                          + value = (sensitive)
-                        }
-                      + env {
-                          + name  = "POSTGRESQL_USER"
-                          + value = (sensitive)
-                        }
-                      + env {
-                          + name  = "POSTGRESQL_PASSWORD"
-                          + value = (sensitive)
-                        }
-                      + env {
-                          + name  = "POSTGRESQL_MAX_CONNECTIONS"
-                          + value = "100"
-                        }
-                      + env {
-                          + name  = "POSTGRESQL_SHARED_BUFFERS"
-                          + value = "12MB"
-                        }
-
-                      + liveness_probe {
-                          + failure_threshold     = 3
-                          + initial_delay_seconds = 30
-                          + period_seconds        = 10
-                          + success_threshold     = 1
-                          + timeout_seconds       = 1
-
-                          + tcp_socket {
-                              + port = "5432"
-                            }
-                        }
-
-                      + port {
-                          + container_port = 5432
-                          + protocol       = "TCP"
-                        }
-
-                      + readiness_probe {
-                          + failure_threshold     = 3
-                          + initial_delay_seconds = 5
-                          + period_seconds        = 10
-                          + success_threshold     = 1
-                          + timeout_seconds       = 1
-
-                          + exec {
-                              + command = [
-                                  + "/bin/sh",
-                                  + "-i",
-                                  + "-c",
-                                  + "psql 127.0.0.1 -U keycloak -q -d keycloak -c SELECT 1",
-                                ]
-                            }
-                        }
-
-                      + resources {
-                          + limits   = (known after apply)
-                          + requests = (known after apply)
-                        }
-
-                      + volume_mount {
-                          + mount_path        = "/var/lib/pgsql/data"
-                          + mount_propagation = "None"
-                          + name              = "keycloak-postgresql-data"
-                          + read_only         = false
-                        }
-                    }
-
-                  + image_pull_secrets {
-                      + name = (known after apply)
-                    }
-
-                  + readiness_gate {
-                      + condition_type = (known after apply)
-                    }
-
-                  + security_context {
-                      + fs_group     = "26"
-                      + run_as_group = "26"
-                      + run_as_user  = "26"
-                    }
-
-                  + volume {
-                      + name = "keycloak-postgresql-data"
-
-                      + persistent_volume_claim {
-                          + claim_name = "keycloak-postgresql-rw-once-persistent-volume-claim"
-                          + read_only  = false
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-Plan: 2 to add, 0 to change, 0 to destroy.
-
-Do you want to perform these actions?
-  Terraform will perform the actions described above.
-  Only 'yes' will be accepted to approve.
-
-  Enter a value: yes
-
-module.postgresql_deployer[0].kubernetes_service.keycloak_postgresql-service: Creating...
-module.postgresql_deployer[0].kubernetes_stateful_set_v1.keycloak-postgresql-deployment: Creating...
-module.postgresql_deployer[0].kubernetes_service.keycloak_postgresql-service: Creation complete after 0s [id=keycloak/postgresql]
-module.postgresql_deployer[0].kubernetes_stateful_set_v1.keycloak-postgresql-deployment: Still creating... [10s elapsed]
-module.postgresql_deployer[0].kubernetes_stateful_set_v1.keycloak-postgresql-deployment: Still creating... [20s elapsed]
-module.postgresql_deployer[0].kubernetes_stateful_set_v1.keycloak-postgresql-deployment: Still creating... [30s elapsed]
-module.postgresql_deployer[0].kubernetes_stateful_set_v1.keycloak-postgresql-deployment: Creation complete after 36s [id=keycloak/postgresql]
-
-Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
-
-Outputs:
-
-keycloak_deployed = []
-kubernetes_microcks_realm_sample_secret_creator_secret_name = <sensitive>
-postgresql_deployed = []
-secret_manager_microcks_json_data_creator = <sensitive>
-secret_manager_progresql_setup = <sensitive>
-```
-### [Deploy Only Keycloak](#deploy-only-keycloak)
-This is just a Keycloak decoupled deployment
-
-```shell
-ssensoft002@ssensoft002-mac keycloak % terraform apply -var="google_service_account=cicd-404@ssensoft-dev.iam.gserviceaccount.com" -var="project_id=ssensoft-dev" 
 data.google_service_account_access_token.default_sa_access_token: Reading...
 data.google_service_account_access_token.default_sa_access_token: Read complete after 0s [id=projects/-/serviceAccounts/cicd-404@ssensoft-dev.iam.gserviceaccount.com]
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_database_secret_name: Reading...
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_password_secret_name: Reading...
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.keycloak_admin_username_secret_name: Reading...
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.keycloak_admin_password_secret_name: Reading...
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_username_secret_name: Reading...
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.microcks_realm_sample: Reading...
-module.postgresql_deployer[0].kubernetes_service.keycloak_postgresql-service: Refreshing state... [id=keycloak/postgresql]
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_username_secret_name: Read complete after 0s [id=projects/819780835284/secrets/uraccess-postgresql-username/versions/1]
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.keycloak_admin_password_secret_name: Read complete after 0s [id=projects/819780835284/secrets/uraccess-keycloak-admin-password/versions/1]
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_password_secret_name: Read complete after 0s [id=projects/819780835284/secrets/uraccess-postgresql-password/versions/2]
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.keycloak_admin_username_secret_name: Read complete after 0s [id=projects/819780835284/secrets/uraccess-keycloak-admin-username/versions/1]
-module.secret_manager_postgresql_setup[0].data.google_secret_manager_secret_version.postgresql_database_secret_name: Read complete after 0s [id=projects/819780835284/secrets/uraccess-postgresql-database/versions/1]
-module.postgresql_deployer[0].kubernetes_stateful_set_v1.keycloak-postgresql-deployment: Refreshing state... [id=keycloak/postgresql]
-module.secret_manager_microcks_json_creator[0].data.google_secret_manager_secret_version.microcks_realm_sample: Read complete after 0s [id=projects/819780835284/secrets/keycloak-realm-sample-json-dev/versions/1]
-module.secret_manager_microcks_file_creator_secret[0].kubernetes_secret.json_files: Refreshing state... [id=keycloak/keycloak-realm-sample-json-dev]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_password_secret_name: Reading...
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak_admin_username_secret_name: Reading...
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_username_secret_name: Reading...
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak_admin_password_secret_name: Reading...
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_database_secret_name: Reading...
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_database_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-keycloak-mysql-database/versions/1]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak_admin_password_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-keycloak-admin-password/versions/2]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_password_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-mysql-password/versions/1]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_username_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-mysql-username/versions/1]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak_admin_username_secret_name: Read complete after 2s [id=projects/819780835284/secrets/uraccess-keycloak-admin-username/versions/1]
 
 Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
   + create
 
 Terraform will perform the following actions:
 
-  # module.keycloak_deployer[0].kubernetes_service.keycloak-service will be created
-  + resource "kubernetes_service" "keycloak-service" {
+  # module.keycloak_deployer[0].kubernetes_service.keycloak-mysql-service will be created
+  + resource "kubernetes_service" "keycloak-mysql-service" {
       + id                     = (known after apply)
       + status                 = (known after apply)
       + wait_for_load_balancer = true
@@ -1257,7 +200,7 @@ Terraform will perform the following actions:
               + "networking.gke.io/load-balancer-type" = "Internal"
             }
           + generation       = (known after apply)
-          + name             = "keycloak"
+          + name             = "keycloak-mysql"
           + namespace        = "keycloak"
           + resource_version = (known after apply)
           + uid              = (known after apply)
@@ -1274,59 +217,49 @@ Terraform will perform the following actions:
           + ip_family_policy                  = (known after apply)
           + publish_not_ready_addresses       = false
           + selector                          = {
-              + "app"  = "keycloak"
-              + "role" = "keycloak-backend"
+              + "app"  = "keycloak-mysql"
+              + "role" = "keycloak-mysql-backend"
             }
           + session_affinity                  = "None"
           + type                              = "ClusterIP"
 
           + port {
               + node_port   = (known after apply)
-              + port        = 18080
+              + port        = 8080
               + protocol    = "TCP"
               + target_port = "8080"
             }
-
-          + session_affinity_config {
-              + client_ip {
-                  + timeout_seconds = (known after apply)
-                }
-            }
         }
     }
 
-  # module.keycloak_deployer[0].kubernetes_stateful_set_v1.keycloak-sso-deployment will be created
-  + resource "kubernetes_stateful_set_v1" "keycloak-sso-deployment" {
+  # module.keycloak_deployer[0].kubernetes_stateful_set_v1.keycloak-mysql-sso-deployment will be created
+  + resource "kubernetes_stateful_set_v1" "keycloak-mysql-sso-deployment" {
       + id               = (known after apply)
       + wait_for_rollout = true
 
       + metadata {
           + generation       = (known after apply)
           + labels           = {
-              + "app"  = "keycloak"
-              + "role" = "keycloak-backend"
+              + "app"  = "keycloak-mysql"
+              + "role" = "keycloak-mysql-backend"
             }
-          + name             = "keycloak"
+          + name             = "keycloak-mysql"
           + namespace        = "keycloak"
           + resource_version = (known after apply)
           + uid              = (known after apply)
         }
 
       + spec {
+          + min_ready_seconds      = 0
           + pod_management_policy  = (known after apply)
           + replicas               = "1"
           + revision_history_limit = (known after apply)
-          + service_name           = "keycloak"
-
-          + persistent_volume_claim_retention_policy {
-              + when_deleted = (known after apply)
-              + when_scaled  = (known after apply)
-            }
+          + service_name           = "keycloak-mysql"
 
           + selector {
               + match_labels = {
-                  + "app"  = "keycloak"
-                  + "role" = "keycloak-backend"
+                  + "app"  = "keycloak-mysql"
+                  + "role" = "keycloak-mysql-backend"
                 }
             }
 
@@ -1334,14 +267,13 @@ Terraform will perform the following actions:
               + metadata {
                   + generation       = (known after apply)
                   + labels           = {
-                      + "app"  = "keycloak"
-                      + "role" = "keycloak-backend"
+                      + "app"  = "keycloak-mysql"
+                      + "role" = "keycloak-mysql-backend"
                     }
                   + name             = (known after apply)
                   + resource_version = (known after apply)
                   + uid              = (known after apply)
                 }
-
               + spec {
                   + automount_service_account_token  = true
                   + dns_policy                       = "ClusterFirst"
@@ -1359,7 +291,6 @@ Terraform will perform the following actions:
 
                   + affinity {
                       + node_affinity {
-
                           + required_during_scheduling_ignored_during_execution {
                               + node_selector_term {
                                   + match_expressions {
@@ -1376,11 +307,11 @@ Terraform will perform the following actions:
 
                   + container {
                       + args                       = [
-                          + "start-dev --import-realm",
+                          + "start",
                         ]
-                      + image                      = "quay.io/keycloak/keycloak:21.1.1"
+                      + image                      = "quay.io/keycloak/keycloak:latest"
                       + image_pull_policy          = "Always"
-                      + name                       = "keycloak-sso"
+                      + name                       = "keycloak-mysql-sso"
                       + stdin                      = false
                       + stdin_once                 = false
                       + termination_message_path   = "/dev/termination-log"
@@ -1389,29 +320,20 @@ Terraform will perform the following actions:
 
                       + env {
                           + name  = "KEYCLOAK_ADMIN"
-                          + value = (sensitive)
+                          + value = (sensitive value)
                         }
                       + env {
                           + name  = "KEYCLOAK_ADMIN_PASSWORD"
-                          + value = (sensitive)
+                          + value = (sensitive value)
                         }
                       + env {
-                          + name  = "KEYCLOAK_IMPORT"
-                          + value = "/opt/keycloak/data/import/microcks-realm-sample.json"
-                        }
-                      + env {
-                          + name  = "KC_HOSTNAME_ADMIN_URL"
-                          + value = "https://keycloak.uraccess.com"
-                        }
-                      + env {
-                          + name  = "KC_HOSTNAME_URL"
-                          + value = "https://keycloak.uraccess.com"
+                          + name  = "KC_HOSTNAME"
+                          + value = "https://microcks.uraccess.com"
                         }
                       + env {
                           + name = "INTERNAL_POD_IP"
 
                           + value_from {
-
                               + field_ref {
                                   + api_version = "v1"
                                   + field_path  = "status.podIP"
@@ -1424,27 +346,39 @@ Terraform will perform the following actions:
                         }
                       + env {
                           + name  = "KC_DB"
-                          + value = "postgres"
+                          + value = "mysql"
+                        }
+                      + env {
+                          + name  = "KC_DB_URL"
+                          + value = (sensitive value)
                         }
                       + env {
                           + name  = "KC_DB_USER"
-                          + value = (sensitive)
+                          + value = (sensitive value)
                         }
                       + env {
                           + name  = "KC_DB_PASSWORD"
-                          + value = (sensitive)
+                          + value = (sensitive value)
                         }
                       + env {
                           + name  = "KC_DB_URL_DATABASE"
-                          + value = (sensitive)
+                          + value = (sensitive value)
                         }
                       + env {
                           + name  = "KC_DB_URL_HOST"
-                          + value = "10.2.14.49"
+                          + value = "192.168.0.4"
                         }
                       + env {
-                          + name  = "KC_PROXY"
-                          + value = "edge"
+                          + name  = "KC_HTTP_ENABLED"
+                          + value = "true"
+                        }
+                      + env {
+                          + name  = "KC_PROXY_HEADERS"
+                          + value = "xforwarded"
+                        }
+                      + env {
+                          + name  = "KC_HOSTNAME_STRICT"
+                          + value = "true"
                         }
 
                       + port {
@@ -1456,44 +390,10 @@ Terraform will perform the following actions:
                           + protocol       = "TCP"
                         }
 
-                      + resources {
-                          + limits   = (known after apply)
-                          + requests = (known after apply)
-                        }
-
                       + security_context {
                           + allow_privilege_escalation = true
                           + privileged                 = false
                           + read_only_root_filesystem  = false
-                        }
-
-                      + volume_mount {
-                          + mount_path        = "/opt/keycloak/data/import"
-                          + mount_propagation = "None"
-                          + name              = "keycloak-volume"
-                          + read_only         = false
-                        }
-                    }
-
-                  + image_pull_secrets {
-                      + name = (known after apply)
-                    }
-
-                  + readiness_gate {
-                      + condition_type = (known after apply)
-                    }
-
-                  + volume {
-                      + name = "keycloak-volume"
-
-                      + secret {
-                          + default_mode = "0644"
-                          + secret_name  = "keycloak-realm-sample-json-dev"
-
-                          + items {
-                              + key  = "microcks-realm-sample.json"
-                              + path = "microcks-realm-sample.json"
-                            }
                         }
                     }
                 }
@@ -1503,27 +403,276 @@ Terraform will perform the following actions:
 
 Plan: 2 to add, 0 to change, 0 to destroy.
 
+Changes to Outputs:
+  + keycloak_deployed                         = [
+      + {},
+    ]
+  + secret_manager_keycloak_credentials_setup = (sensitive value)
+```
+### [Postgresql Deployed](#postgresql-deployed)
+```shell
+terraform apply -var="google_service_account=cicd-404@ssensoft-dev.iam.gserviceaccount.com" -var="project_id=ssensoft-dev" 
+```
+```shell
+terraform apply -var="google_service_account=cicd-404@ssensoft-dev.iam.gserviceaccount.com" -var="project_id=ssensoft-dev" 
+data.google_service_account_access_token.default_sa_access_token: Reading...
+data.google_service_account_access_token.default_sa_access_token: Read complete after 0s [id=projects/-/serviceAccounts/cicd-404@ssensoft-dev.iam.gserviceaccount.com]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak_admin_username_secret_name: Reading...
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak_admin_password_secret_name: Reading...
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_username_secret_name: Reading...
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_password_secret_name: Reading...
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_database_secret_name: Reading...
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_database_secret_name: Read complete after 0s [id=projects/819780835284/secrets/uraccess-keycloak-mysql-database/versions/1]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak_admin_password_secret_name: Read complete after 0s [id=projects/819780835284/secrets/uraccess-keycloak-admin-password/versions/2]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak_admin_username_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-keycloak-admin-username/versions/1]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_password_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-mysql-password/versions/1]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_username_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-mysql-username/versions/1]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.keycloak_deployer[0].kubernetes_service.keycloak-mysql-service will be created
+  + resource "kubernetes_service" "keycloak-mysql-service" {
+      + id                     = (known after apply)
+      + status                 = (known after apply)
+      + wait_for_load_balancer = true
+
+      + metadata {
+          + annotations      = {
+              + "networking.gke.io/load-balancer-type" = "Internal"
+            }
+          + generation       = (known after apply)
+          + name             = "keycloak-mysql"
+          + namespace        = "keycloak"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + spec {
+          + allocate_load_balancer_node_ports = true
+          + cluster_ip                        = (known after apply)
+          + cluster_ips                       = (known after apply)
+          + external_traffic_policy           = (known after apply)
+          + health_check_node_port            = (known after apply)
+          + internal_traffic_policy           = (known after apply)
+          + ip_families                       = (known after apply)
+          + ip_family_policy                  = (known after apply)
+          + publish_not_ready_addresses       = false
+          + selector                          = {
+              + "app"  = "keycloak-mysql"
+              + "role" = "keycloak-mysql-backend"
+            }
+          + session_affinity                  = "None"
+          + type                              = "ClusterIP"
+
+          + port {
+              + node_port   = (known after apply)
+              + port        = 8080
+              + protocol    = "TCP"
+              + target_port = "8080"
+            }
+        }
+    }
+
+  # module.keycloak_deployer[0].kubernetes_stateful_set_v1.keycloak-mysql-sso-deployment will be created
+  + resource "kubernetes_stateful_set_v1" "keycloak-mysql-sso-deployment" {
+      + id               = (known after apply)
+      + wait_for_rollout = true
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "app"  = "keycloak-mysql"
+              + "role" = "keycloak-mysql-backend"
+            }
+          + name             = "keycloak-mysql"
+          + namespace        = "keycloak"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + spec {
+          + min_ready_seconds      = 0
+          + pod_management_policy  = (known after apply)
+          + replicas               = "1"
+          + revision_history_limit = (known after apply)
+          + service_name           = "keycloak-mysql"
+
+          + selector {
+              + match_labels = {
+                  + "app"  = "keycloak-mysql"
+                  + "role" = "keycloak-mysql-backend"
+                }
+            }
+
+          + template {
+              + metadata {
+                  + generation       = (known after apply)
+                  + labels           = {
+                      + "app"  = "keycloak-mysql"
+                      + "role" = "keycloak-mysql-backend"
+                    }
+                  + name             = (known after apply)
+                  + resource_version = (known after apply)
+                  + uid              = (known after apply)
+                }
+              + spec {
+                  + automount_service_account_token  = true
+                  + dns_policy                       = "ClusterFirst"
+                  + enable_service_links             = true
+                  + host_ipc                         = false
+                  + host_network                     = false
+                  + host_pid                         = false
+                  + hostname                         = (known after apply)
+                  + node_name                        = (known after apply)
+                  + restart_policy                   = "Always"
+                  + scheduler_name                   = (known after apply)
+                  + service_account_name             = (known after apply)
+                  + share_process_namespace          = false
+                  + termination_grace_period_seconds = 900
+
+                  + affinity {
+                      + node_affinity {
+                          + required_during_scheduling_ignored_during_execution {
+                              + node_selector_term {
+                                  + match_expressions {
+                                      + key      = "topology.kubernetes.io/zone"
+                                      + operator = "NotIn"
+                                      + values   = [
+                                          + "us-central1-f",
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                  + container {
+                      + args                       = [
+                          + "start",
+                        ]
+                      + image                      = "quay.io/keycloak/keycloak:latest"
+                      + image_pull_policy          = "Always"
+                      + name                       = "keycloak-mysql-sso"
+                      + stdin                      = false
+                      + stdin_once                 = false
+                      + termination_message_path   = "/dev/termination-log"
+                      + termination_message_policy = (known after apply)
+                      + tty                        = false
+
+                      + env {
+                          + name  = "KEYCLOAK_ADMIN"
+                          + value = (sensitive value)
+                        }
+                      + env {
+                          + name  = "KEYCLOAK_ADMIN_PASSWORD"
+                          + value = (sensitive value)
+                        }
+                      + env {
+                          + name  = "KC_HOSTNAME"
+                          + value = "https://microcks.uraccess.com"
+                        }
+                      + env {
+                          + name = "INTERNAL_POD_IP"
+
+                          + value_from {
+                              + field_ref {
+                                  + api_version = "v1"
+                                  + field_path  = "status.podIP"
+                                }
+                            }
+                        }
+                      + env {
+                          + name  = "OPERATING_MODE"
+                          + value = "clustered"
+                        }
+                      + env {
+                          + name  = "KC_DB"
+                          + value = "mysql"
+                        }
+                      + env {
+                          + name  = "KC_DB_URL"
+                          + value = (sensitive value)
+                        }
+                      + env {
+                          + name  = "KC_DB_USER"
+                          + value = (sensitive value)
+                        }
+                      + env {
+                          + name  = "KC_DB_PASSWORD"
+                          + value = (sensitive value)
+                        }
+                      + env {
+                          + name  = "KC_DB_URL_DATABASE"
+                          + value = (sensitive value)
+                        }
+                      + env {
+                          + name  = "KC_DB_URL_HOST"
+                          + value = "192.168.0.4"
+                        }
+                      + env {
+                          + name  = "KC_HTTP_ENABLED"
+                          + value = "true"
+                        }
+                      + env {
+                          + name  = "KC_PROXY_HEADERS"
+                          + value = "xforwarded"
+                        }
+                      + env {
+                          + name  = "KC_HOSTNAME_STRICT"
+                          + value = "true"
+                        }
+
+                      + port {
+                          + container_port = 8080
+                          + protocol       = "TCP"
+                        }
+                      + port {
+                          + container_port = 8778
+                          + protocol       = "TCP"
+                        }
+
+                      + security_context {
+                          + allow_privilege_escalation = true
+                          + privileged                 = false
+                          + read_only_root_filesystem  = false
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+Plan: 2 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + keycloak_deployed                         = [
+      + {},
+    ]
+  + secret_manager_keycloak_credentials_setup = (sensitive value)
+
 Do you want to perform these actions?
   Terraform will perform the actions described above.
   Only 'yes' will be accepted to approve.
 
   Enter a value: yes
 
-module.keycloak_deployer[0].kubernetes_service.keycloak-service: Creating...
-module.keycloak_deployer[0].kubernetes_stateful_set_v1.keycloak-sso-deployment: Creating...
-module.keycloak_deployer[0].kubernetes_service.keycloak-service: Creation complete after 0s [id=keycloak/keycloak]
-module.keycloak_deployer[0].kubernetes_stateful_set_v1.keycloak-sso-deployment: Still creating... [10s elapsed]
-module.keycloak_deployer[0].kubernetes_stateful_set_v1.keycloak-sso-deployment: Creation complete after 16s [id=keycloak/keycloak]
+module.keycloak_deployer[0].kubernetes_service.keycloak-mysql-service: Creating...
+module.keycloak_deployer[0].kubernetes_stateful_set_v1.keycloak-mysql-sso-deployment: Creating...
+module.keycloak_deployer[0].kubernetes_service.keycloak-mysql-service: Creation complete after 0s [id=keycloak/keycloak-mysql]
+module.keycloak_deployer[0].kubernetes_stateful_set_v1.keycloak-mysql-sso-deployment: Still creating... [10s elapsed]
+module.keycloak_deployer[0].kubernetes_stateful_set_v1.keycloak-mysql-sso-deployment: Creation complete after 16s [id=keycloak/keycloak-mysql]
 
 Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
 
 Outputs:
 
-keycloak_deployed = []
-kubernetes_microcks_realm_sample_secret_creator_secret_name = <sensitive>
-postgresql_deployed = []
-secret_manager_microcks_json_data_creator = <sensitive>
-secret_manager_progresql_setup = <sensitive>
+keycloak_deployed = [
+  {},
+]
+secret_manager_keycloak_credentials_setup = <sensitive>
 ```
 ### [Troubleshooting Startup of Keycloak with Postgresql](#trouble-shoot-startup-keycloak-postgresql)
 ```shell

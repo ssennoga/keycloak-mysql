@@ -9,7 +9,7 @@ resource "kubernetes_stateful_set_v1" "keycloak-mysql-sso-deployment" {
   }
   spec {
     service_name = "keycloak-mysql"
-    replicas = var.keycloak_replicas
+    replicas     = var.keycloak_replicas
     selector {
       match_labels = {
         app  = var.app
@@ -115,7 +115,7 @@ resource "kubernetes_stateful_set_v1" "keycloak-mysql-sso-deployment" {
             value = "xforwarded"
           }
           env {
-            name = "KC_HOSTNAME_STRICT"
+            name  = "KC_HOSTNAME_STRICT"
             value = "true"
           }
           args = ["start"]

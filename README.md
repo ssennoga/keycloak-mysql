@@ -731,23 +731,23 @@ Caused by: java.net.ConnectException: Connection refused
 2024-04-27 17:54:32,552 ERROR [org.keycloak.quarkus.runtime.cli.ExecutionExceptionHandler] (main) ERROR: Connection refused
 2024-04-27 17:54:32,553 ERROR [org.keycloak.quarkus.runtime.cli.ExecutionExceptionHandler] (main) For more details run the same command passing the '--verbose' option. Also you can use '--help' to see the details about the usage of the particular command
 ```
-### [Postgresql Startup](#postgresql-startup)
+### [Mysql Startup](#mysql-startup)
 ```shell
 keycloak % kubectl get svc -n keycloak
 ```
 output:
-```shell
-NAME         TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)     AGE
-keycloak     ClusterIP   10.2.9.22    <none>        18080/TCP   21h
-postgresql   ClusterIP   10.2.3.90    <none>        5432/TCP    21h
+```shell                               
+NAME             TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
+keycloak         ClusterIP   10.2.6.249    <none>        8080/TCP   232d
+keycloak-mysql   ClusterIP   10.2.14.189   <none>        8080/TCP   72m
 ```
-Check Postgresql:
+Check Mysql:
 ```shell
-kubectl logs postgresql-0 -c keycloak-postgresql -n keycloak  
+ kubectl logs keycloak-mysql-0 -c keycloak-mysql-sso -n keycloak 
 ```
 output:
 ```shell
-keycloak % kubectl describe pod postgresql-0 -n keycloak
+keycloak % kubectl describe pod keycloak-mysql-0 -n keycloak
 ```
 output:
 ```shell
@@ -787,16 +787,15 @@ kubectl get pods -n keycloak
 output
 ```shell
 NAME           READY   STATUS        RESTARTS        AGE
-keycloak-0     1/1     Terminating   0               20m
-postgresql-0   0/1     Terminating   3 (8m48s ago)   34m
+keycloak-mysql-0         1/1     Running            0                16d
 ```
 ```shell
-kubectl delete pod keycloak-0 --grace-period=0 --force -n keycloak
+kubectl delete pod keycloak-mysql-0 --grace-period=0 --force -n keycloak
 Warning: Immediate deletion does not wait for confirmation that the running resource has been terminated. The resource may continue to run on the cluster indefinitely.
-pod "keycloak-0" force deleted
-kubectl delete pod postgresql-0 --grace-period=0 --force -n keycloak 
+pod "keycloak-mysql-0" force deleted
+kubectl delete pod keycloak-mysql-0 --grace-period=0 --force -n keycloak 
 Warning: Immediate deletion does not wait for confirmation that the running resource has been terminated. The resource may continue to run on the cluster indefinitely.
-pod "postgresql-0" force deleted
+pod "keycloak-mysql-0" force deleted
 kubectl get pods -n keycloak                                      
 No resources found in keycloak namespace.
 
@@ -805,11 +804,11 @@ No resources found in keycloak namespace.
 ```shell
 kubectl get pv
 NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                                                          STORAGECLASS   REASON   AGE
-pvc-8cd1846e-d773-45c1-a0a7-112c063445e3   10Gi       RWO            Delete           Bound    keycloak/keycloak-postgresql-rw-once-persistent-volume-claim   standard                44h
+pvc-8cd1846e-d773-45c1-a0a7-112c063445e3   10Gi       RWO            Delete           Bound    keycloak/keycloak-mysql-rw-once-persistent-volume-claim   standard                44h
 kubectl get pods -n keycloak                                      
 ```
 
-### [Identifying Postgresql Cluster IP to Use for Keycloak to Connect](#identify-keycloak-postgresql-cluster-ip)
+### [Identifying Mysql Cluster IP to Use for Keycloak to Connect](#identify-keycloak-mysql-cluster-ip)
 ```shell
 kubectl get svc -n keycloak
 ```
@@ -817,9 +816,9 @@ kubectl get svc -n keycloak
 output:
 
 ```shell        
-NAME         TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)     AGE
-keycloak     ClusterIP   10.2.3.68     <none>        18080/TCP   15h
-postgresql   ClusterIP   10.2.12.251   <none>        5432/TCP    16h
+NAME             TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
+keycloak         ClusterIP   10.2.6.249    <none>        8080/TCP   232d
+keycloak-mysql   ClusterIP   10.2.14.189   <none>        8080/TCP   72m
 ```
 
 ### [Keycloak Startup](#keycloak-startup)

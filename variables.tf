@@ -41,8 +41,8 @@ variable "keycloak_image_tag" {}
 variable "google_secret_manager_mysql_password_secret_name" {}
 variable "google_secret_manager_mysql_database_secret_name" {}
 variable "google_secret_manager_mysql_username_secret_name" {}
-variable "google_secret_manager_keycloak_admin_password_secret_name" {}
-variable "google_secret_manager_keycloak_admin_username_secret_name" {}
+variable "google_secret_manager_keycloak_bootstrap_admin_password_secret_name" {}
+variable "google_secret_manager_keycloak_bootstrap_admin_username_secret_name" {}
 variable "keycloak_replicas" {}
 variable "mysql_database_ip" {
   description = "ip for the mysql kubernetes service"

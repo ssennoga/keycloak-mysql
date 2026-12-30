@@ -54,11 +54,11 @@ resource "kubernetes_stateful_set_v1" "keycloak-mysql-sso-deployment" {
           }
           env {
             name  = "KC_BOOTSTRAP_ADMIN_USERNAME"
-            value = var.google_secret_manager_keycloak_admin_username_secret_data
+            value = var.google_secret_manager_keycloak-bootstrap-admin_username_secret_data
           }
           env {
             name  = "KC_BOOTSTRAP_ADMIN_PASSWORD"
-            value = var.google_secret_manager_keycloak_admin_password_secret_data
+            value = var.google_secret_manager_keycloak-bootstrap-admin_password_secret_data
           }
           env {
             name  = "KC_HOSTNAME"

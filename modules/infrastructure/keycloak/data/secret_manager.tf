@@ -1,17 +1,17 @@
-data "google_secret_manager_secret_version" "keycloak_admin_password_secret_name" {
+data "google_secret_manager_secret_version" "keycloak-bootstrap-admin_password_secret_name" {
   provider = google
-  secret   = var.google_secret_manager_keycloak_admin_password_secret_name
+  secret   = var.google_secret_manager_keycloak_bootstrap_admin_password_secret_name
 }
-data "google_secret_manager_secret_version" "keycloak_admin_username_secret_name" {
+data "google_secret_manager_secret_version" "keycloak-bootstrap-admin_username_secret_name" {
   provider = google
-  secret   = var.google_secret_manager_keycloak_admin_username_secret_name
+  secret   = var.google_secret_manager_keycloak_bootstrap_admin_username_secret_name
 }
-output "keycloak_admin_password_secret_data" {
-  value     = data.google_secret_manager_secret_version.keycloak_admin_password_secret_name.secret_data
+output "keycloak_bootstrap_admin_password_secret_data" {
+  value     = data.google_secret_manager_secret_version.keycloak-bootstrap-admin_password_secret_name.secret_data
   sensitive = true
 }
-output "keycloak_admin_username_secret_data" {
-  value     = data.google_secret_manager_secret_version.keycloak_admin_username_secret_name.secret_data
+output "keycloak_bootstrap_admin_username_secret_data" {
+  value     = data.google_secret_manager_secret_version.keycloak-bootstrap-admin_username_secret_name.secret_data
   sensitive = true
 }
 

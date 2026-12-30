@@ -823,35 +823,53 @@ keycloak-mysql   ClusterIP   10.2.14.189   <none>        8080/TCP   72m
 
 ### [Keycloak Startup](#keycloak-startup)
 ```shell
-kubectl logs keycloak-0 -c keycloak-sso -n keycloak
+kubectl logs keycloak-mysql-0 -c keycloak-mysql-sso -n keycloak 
 ```
 
 output:
 
-```shell      
+```shell       
+Changes detected in configuration. Updating the server image.
 Updating the configuration and installing your custom providers, if any. Please wait.
-2024-10-15 22:15:48,483 INFO  [io.quarkus.deployment.QuarkusAugmentor] (main) Quarkus augmentation completed in 12386ms
-2024-10-15 22:15:50,346 INFO  [org.keycloak.quarkus.runtime.hostname.DefaultHostnameProvider] (main) Hostname settings: Base URL: https://keycloak.uraccess.com, Hostname: keycloak.uraccess.com, Strict HTTPS: true, Path: /, Strict BackChannel: false, Admin URL: https://keycloak.uraccess.com, Admin: keycloak.uraccess.com, Port: -1, Proxied: true
-2024-10-15 22:15:52,301 WARN  [io.quarkus.agroal.runtime.DataSources] (main) Datasource <default> enables XA but transaction recovery is not enabled. Please enable transaction recovery by setting quarkus.transaction-manager.enable-recovery=true, otherwise data may be lost if the application is terminated abruptly
-2024-10-15 22:15:53,278 INFO  [org.infinispan.SERVER] (keycloak-cache-init) ISPN005054: Native IOUring transport not available, using NIO instead: io.netty.incubator.channel.uring.IOUring
-2024-10-15 22:15:53,459 WARN  [org.infinispan.PERSISTENCE] (keycloak-cache-init) ISPN000554: jboss-marshalling is deprecated and planned for removal
-2024-10-15 22:15:53,498 WARN  [org.infinispan.CONFIG] (keycloak-cache-init) ISPN000569: Unable to persist Infinispan internal caches as no global state enabled
-2024-10-15 22:15:53,543 INFO  [org.infinispan.CONTAINER] (keycloak-cache-init) ISPN000556: Starting user marshaller 'org.infinispan.jboss.marshalling.core.JBossUserMarshaller'
-2024-10-15 22:15:53,802 WARN  [io.quarkus.vertx.http.runtime.VertxHttpRecorder] (main) The X-Forwarded-* and Forwarded headers will be considered when determining the proxy address. This configuration can cause a security issue as clients can forge requests and send a forwarded header that is not overwritten by the proxy. Please consider use one of these headers just to forward the proxy address in requests.
-2024-10-15 22:15:54,576 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (main) Node name: node_574905, Site name: null
-2024-10-15 22:15:56,687 INFO  [org.keycloak.quarkus.runtime.storage.legacy.liquibase.QuarkusJpaUpdaterProvider] (main) Initializing database schema. Using changelog META-INF/jpa-changelog-master.xml
-2024-10-15 22:16:00,000 INFO  [org.keycloak.broker.provider.AbstractIdentityProviderMapper] (main) Registering class org.keycloak.broker.provider.mappersync.ConfigSyncEventListener
-2024-10-15 22:16:00,018 INFO  [org.keycloak.services] (main) KC-SERVICES0050: Initializing master realm
-2024-10-15 22:16:02,651 INFO  [org.keycloak.exportimport.singlefile.SingleFileImportProvider] (main) Full importing from file /opt/keycloak/bin/../data/import/microcks-realm-sample.json
-2024-10-15 22:16:05,758 INFO  [org.keycloak.exportimport.util.ImportUtils] (main) Realm 'microcks' imported
-2024-10-15 22:16:05,842 INFO  [org.keycloak.exportimport.dir.DirImportProvider] (main) Importing from directory /opt/keycloak/bin/../data/import
-2024-10-15 22:16:05,842 INFO  [org.keycloak.services] (main) KC-SERVICES0030: Full model import requested. Strategy: IGNORE_EXISTING
-2024-10-15 22:16:05,848 INFO  [org.keycloak.services] (main) KC-SERVICES0032: Import finished successfully
-2024-10-15 22:16:06,022 INFO  [io.quarkus] (main) Keycloak 21.1.1 on JVM (powered by Quarkus 2.13.7.Final) started in 17.353s. Listening on: http://0.0.0.0:8080
-2024-10-15 22:16:06,023 INFO  [io.quarkus] (main) Profile dev activated. 
-2024-10-15 22:16:06,023 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-h2, jdbc-mariadb, jdbc-mssql, jdbc-mysql, jdbc-oracle, jdbc-postgresql, keycloak, logging-gelf, micrometer, narayana-jta, reactive-routes, resteasy, resteasy-jackson, smallrye-context-propagation, smallrye-health, vertx]
-2024-10-15 22:16:06,088 INFO  [org.keycloak.services] (main) KC-SERVICES0009: Added user 'admin' to realm 'master'
-2024-10-15 22:16:06,092 WARN  [org.keycloak.quarkus.runtime.KeycloakMain] (main) Running the server in development mode. DO NOT use this configuration in production.
+2026-12-30 09:08:41,208 WARN  [org.keycloak.common.Profile] (build-2) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-30 09:08:56,794 INFO  [io.quarkus.deployment.QuarkusAugmentor] (main) Quarkus augmentation completed in 23034ms
+Server configuration updated and persisted. Run the following command to review the configuration:
+
+	kc.sh show-config
+
+Next time you run the server, just add --optimized to the command to ensure this build is used.
+2026-12-30 09:09:00,010 INFO  [org.keycloak.truststore.TruststoreBuilder] (main) Found the following truststore files in the truststore paths [/var/run/secrets/kubernetes.io/serviceaccount/ca.crt]
+2026-12-30 09:09:01,973 WARN  [org.keycloak.models.sessions.infinispan.InfinispanStickySessionEncoderProviderFactory] (main) The option `shouldAttachRoute` is deprecated and will be removed in a future release. Disable it by setting `spi-sticky-session-encoder--infinispan--should-attach-route` to `false`
+2026-12-30 09:09:10,515 INFO  [org.infinispan.CONTAINER] (main) ISPN000974: Virtual threads support: disabled
+2026-12-30 09:09:11,114 INFO  [io.opentelemetry.api.GlobalOpenTelemetry] (JPA Startup Thread) AutoConfiguredOpenTelemetrySdk found on classpath but automatic configuration is disabled. To enable, run your JVM with -Dotel.java.global-autoconfigure.enabled=true
+2026-12-30 09:09:12,866 INFO  [org.hibernate.orm.jdbc.batch] (JPA Startup Thread) HHH100501: Automatic JDBC statement batching enabled (maximum batch size 32)
+2026-12-30 09:09:12,951 WARN  [org.keycloak.common.Profile] (main) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-30 09:09:15,740 WARN  [liquibase.changelog.DatabaseChangeLog] (main) Due to mysql SQL limitations, modifyDataType will lose primary key/autoincrement/not null/comment settings explicitly redefined in the change. Use <sql> or <modifySql> to re-specify all configuration if this is the case
+2026-12-30 09:09:15,741 WARN  [liquibase.changelog.DatabaseChangeLog] (main) Due to mysql SQL limitations, setNullable will lose primary key/autoincrement/not null/comment settings explicitly redefined in the change. Use <sql> or <modifySql> to re-specify all configuration if this is the case
+2026-12-30 09:09:15,785 INFO  [org.keycloak.quarkus.runtime.storage.database.liquibase.QuarkusJpaUpdaterProvider] (main) Initializing database schema. Using changelog META-INF/jpa-changelog-master.xml
+2026-12-30 09:09:16,125 WARN  [liquibase.changelog.DatabaseChangeLog] (main) Due to mysql SQL limitations, modifyDataType will lose primary key/autoincrement/not null/comment settings explicitly redefined in the change. Use <sql> or <modifySql> to re-specify all configuration if this is the case
+2026-12-30 09:09:16,126 WARN  [liquibase.changelog.DatabaseChangeLog] (main) Due to mysql SQL limitations, setNullable will lose primary key/autoincrement/not null/comment settings explicitly redefined in the change. Use <sql> or <modifySql> to re-specify all configuration if this is the case
+2026-12-30 09:09:16,322 WARN  [liquibase.changelog.DatabaseChangeLog] (main) Due to mysql SQL limitations, modifyDataType will lose primary key/autoincrement/not null/comment settings explicitly redefined in the change. Use <sql> or <modifySql> to re-specify all configuration if this is the case
+2026-12-30 09:09:16,323 WARN  [liquibase.changelog.DatabaseChangeLog] (main) Due to mysql SQL limitations, setNullable will lose primary key/autoincrement/not null/comment settings explicitly redefined in the change. Use <sql> or <modifySql> to re-specify all configuration if this is the case
+2026-12-30 09:09:55,612 INFO  [org.keycloak.spi.infinispan.impl.embedded.JGroupsConfigurator] (main) JGroups JDBC_PING discovery enabled.
+2026-12-30 09:09:56,493 INFO  [org.keycloak.spi.infinispan.impl.embedded.JGroupsConfigurator] (main) JGroups Encryption enabled (mTLS).
+2026-12-30 09:09:57,668 INFO  [org.keycloak.jgroups.certificates.CertificateReloadManager] (main) Starting JGroups certificate reload manager
+2026-12-30 09:09:58,156 INFO  [org.infinispan.CONTAINER] (main) ISPN000556: Starting user marshaller 'org.infinispan.commons.marshall.ImmutableProtoStreamMarshaller'
+2026-12-30 09:09:58,593 INFO  [org.infinispan.CLUSTER] (main) ISPN000078: Starting JGroups channel `ISPN` with stack `jdbc-ping`
+2026-12-30 09:09:58,596 INFO  [org.jgroups.JChannel] (main) local_addr: 00000000-0000-0000-0000-000000000001(v=16.0.15), name: keycloak-mysql-0-29793
+2026-12-30 09:09:58,637 INFO  [org.jgroups.protocols.FD_SOCK2] (main) server listening on *:57800
+2026-12-30 09:09:58,781 INFO  [org.infinispan.CLUSTER] (main) ISPN000094: Received new cluster view for channel ISPN: [keycloak-mysql-0-29793(v=16.0.15)|0] (1) [keycloak-mysql-0-29793(v=16.0.15)]
+2026-12-30 09:09:58,785 INFO  [org.keycloak.jgroups.certificates.CertificateReloadManager] (blocking-thread--p3-t2) Reloading JGroups Certificate
+2026-12-30 09:09:58,885 INFO  [org.infinispan.CLUSTER] (main) ISPN000079: Channel `ISPN` local address is `keycloak-mysql-0-29793`, physical addresses are `[10.1.1.17:7800]`
+2026-12-30 09:09:59,578 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (main) Node name: keycloak-mysql-0-29793, Site name: null, Cluster name: ISPN
+2026-12-30 09:09:59,590 WARN  [org.keycloak.infinispan.health.impl.JdbcPingClusterHealthImpl] (main) Unable to check the cluster health because no coordinator has been found.
+2026-12-30 09:10:00,257 INFO  [org.keycloak.models.workflow.WorkflowsEventListenerFactory] (main) Workflow runner task scheduled: next execution at 21:10, then every PT12H
+2026-12-30 09:10:00,422 INFO  [org.keycloak.services] (main) KC-SERVICES0050: Initializing master realm
+2026-12-30 09:10:04,687 INFO  [org.keycloak.services] (main) KC-SERVICES0077: Created temporary admin user with username admin
+2026-12-30 09:10:05,024 INFO  [org.keycloak.services.resources.KeycloakApplication] (main) Bootstrap completed in 52.071000 seconds
+2026-12-30 09:10:05,234 INFO  [io.quarkus] (main) Keycloak 26.8.4 on JVM (powered by Quarkus 3.40.2) started in 68.205s. Listening on: http://0.0.0.0:8080
+2026-12-30 09:10:05,234 INFO  [io.quarkus] (main) Profile prod activated. 
+2026-12-30 09:10:05,235 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-mysql, keycloak, narayana-jta, opentelemetry, rest, rest-jackson, smallrye-context-propagation, vertx]
 ```
 
 ### [Inspect the Mounts](#inspect-mounts)

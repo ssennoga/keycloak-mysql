@@ -53,11 +53,11 @@ resource "kubernetes_stateful_set_v1" "keycloak-mysql-sso-deployment" {
             container_port = var.jolokia_container_port
           }
           env {
-            name  = "KEYCLOAK_ADMIN"
+            name  = "KC_BOOTSTRAP_ADMIN_USERNAME"
             value = var.google_secret_manager_keycloak_admin_username_secret_data
           }
           env {
-            name  = "KEYCLOAK_ADMIN_PASSWORD"
+            name  = "KC_BOOTSTRAP_ADMIN_PASSWORD"
             value = var.google_secret_manager_keycloak_admin_password_secret_data
           }
           env {

@@ -1789,6 +1789,26 @@ Here are some steps to troubleshoot this issue:
 9. If you are still having issues, try running the command `gcloud config set account ACCOUNT_EMAIL` to set the correct account as the active account.
 10. If you are still having issues, try running the command `gcloud config unset account` to unset the active account and then run `gcloud auth login`
 
+If you get the following error when running terraform init or reconfigure:
+```shell
+terraform init -reconfigure \                                                                                                 
+    -backend-config="bucket=ssensoft-dev-state-tf" \
+    -backend-config="prefix=deployments/keycloak-mysql"
+```
+output:
+```shell
+Initializing the backend...
+Initializing modules...
+╷
+│ Error: Failed to get existing workspaces: querying Cloud Storage failed: Get "https://storage.googleapis.com/storage/v1/b/ssensoft-dev-state-tf/o?alt=json&delimiter=%2F&endOffset=&includeTrailingDelimiter=false&pageToken=&prefix=deployments%2Fkeycloak-mysql%2F&prettyPrint=false&projection=full&startOffset=&versions=false": oauth2: "invalid_grant" "Bad Request"
+```
+Resolution:
+```shell
+This error occurs when Terraform’s Google Cloud Storage (GCS) backend fails to authenticate because your local Google Cloud credentials have expired or been revoked.
+Run the following command in your terminal to refresh your Application Default Credentials (ADC) and retry your Terraform command:
+bash
+gcloud auth application-default login
+```
 ### [Upgrading Google Cloud ClI](#upgrading-google-cloud-cli)
 - Use command below to upgrade your Google Cloud CLI:
 ```shell

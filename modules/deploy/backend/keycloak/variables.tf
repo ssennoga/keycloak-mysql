@@ -35,8 +35,8 @@ variable "keycloak_kc_db_url" {
   description = "This is for populating KC_DB_URL"
 }
 
-variable "google_secret_manager_keycloak-bootstrap-admin_username_secret_data" {}
-variable "google_secret_manager_keycloak-bootstrap-admin_password_secret_data" {}
+variable "google_secret_manager_keycloak_bootstrap_admin_username_secret_data" {}
+variable "google_secret_manager_keycloak_bootstrap_admin_password_secret_data" {}
 variable "google_secret_manager_mysql_username_secret_data" {}
 variable "google_secret_manager_mysql_database_secret_data" {}
 variable "google_secret_manager_mysql_password_secret_data" {}

@@ -1,0 +1,405 @@
+# Keycloak Deployment with Terraform
+```shell
+terraform plan -var="google_service_account=cicd-404@ssensoft-dev.iam.gserviceaccount.com" -var="project_id=ssensoft-dev"
+```
+output:
+```shell
+data.google_service_account_access_token.default_sa_access_token: Reading...
+data.google_service_account_access_token.default_sa_access_token: Read complete after 0s [id=projects/-/serviceAccounts/cicd-404@ssensoft-dev.iam.gserviceaccount.com]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_password_secret_name: Reading...
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak-bootstrap-admin_password_secret_name: Reading...
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_username_secret_name: Reading...
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_database_secret_name: Reading...
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak-bootstrap-admin_username_secret_name: Reading...
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_database_secret_name: Read complete after 0s [id=projects/819780835284/secrets/uraccess-keycloak-mysql-database/versions/1]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak-bootstrap-admin_username_secret_name: Read complete after 0s [id=projects/819780835284/secrets/uraccess-keycloak-bootstrap-admin-username/versions/3]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_password_secret_name: Read complete after 0s [id=projects/819780835284/secrets/uraccess-keycloak-mysql-password/versions/1]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak-bootstrap-admin_password_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-keycloak-bootstrap-admin-password/versions/1]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_username_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-keycloak-mysql-username/versions/1]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.keycloak_deployer[0].kubernetes_service.keycloak-mysql-service will be created
+  + resource "kubernetes_service" "keycloak-mysql-service" {
+      + id                     = (known after apply)
+      + status                 = (known after apply)
+      + wait_for_load_balancer = true
+
+      + metadata {
+          + annotations      = {
+              + "networking.gke.io/load-balancer-type" = "Internal"
+            }
+          + generation       = (known after apply)
+          + name             = "keycloak-mysql"
+          + namespace        = "keycloak"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + spec {
+          + allocate_load_balancer_node_ports = true
+          + cluster_ip                        = (known after apply)
+          + cluster_ips                       = (known after apply)
+          + external_traffic_policy           = (known after apply)
+          + health_check_node_port            = (known after apply)
+          + internal_traffic_policy           = (known after apply)
+          + ip_families                       = (known after apply)
+          + ip_family_policy                  = (known after apply)
+          + publish_not_ready_addresses       = false
+          + selector                          = {
+              + "app"  = "keycloak-mysql"
+              + "role" = "keycloak-mysql-backend"
+            }
+          + session_affinity                  = "None"
+          + type                              = "ClusterIP"
+
+          + port {
+              + node_port   = (known after apply)
+              + port        = 8080
+              + protocol    = "TCP"
+              + target_port = "8080"
+            }
+        }
+    }
+
+  # module.keycloak_deployer[0].kubernetes_stateful_set_v1.keycloak-mysql-sso-deployment will be created
+  + resource "kubernetes_stateful_set_v1" "keycloak-mysql-sso-deployment" {
+      + id               = (known after apply)
+      + wait_for_rollout = true
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "app"  = "keycloak-mysql"
+              + "role" = "keycloak-mysql-backend"
+            }
+          + name             = "keycloak-mysql"
+          + namespace        = "keycloak"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + spec {
+          + min_ready_seconds      = 0
+          + pod_management_policy  = (known after apply)
+          + replicas               = "1"
+          + revision_history_limit = (known after apply)
+          + service_name           = "keycloak-mysql"
+
+          + selector {
+              + match_labels = {
+                  + "app"  = "keycloak-mysql"
+                  + "role" = "keycloak-mysql-backend"
+                }
+            }
+
+          + template {
+              + metadata {
+                  + generation       = (known after apply)
+                  + labels           = {
+                      + "app"  = "keycloak-mysql"
+                      + "role" = "keycloak-mysql-backend"
+                    }
+                  + name             = (known after apply)
+                  + resource_version = (known after apply)
+                  + uid              = (known after apply)
+                }
+              + spec {
+                  + automount_service_account_token  = true
+                  + dns_policy                       = "ClusterFirst"
+                  + enable_service_links             = true
+                  + host_ipc                         = false
+                  + host_network                     = false
+                  + host_pid                         = false
+                  + hostname                         = (known after apply)
+                  + node_name                        = (known after apply)
+                  + restart_policy                   = "Always"
+                  + scheduler_name                   = (known after apply)
+                  + service_account_name             = (known after apply)
+                  + share_process_namespace          = false
+                  + termination_grace_period_seconds = 900
+
+                  + affinity {
+                      + node_affinity {
+                          + required_during_scheduling_ignored_during_execution {
+                              + node_selector_term {
+                                  + match_expressions {
+                                      + key      = "topology.kubernetes.io/zone"
+                                      + operator = "NotIn"
+                                      + values   = [
+                                          + "us-central1-f",
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                  + container {
+                      + args                       = [
+                          + "start",
+                        ]
+                      + image                      = "quay.io/keycloak/keycloak:latest"
+                      + image_pull_policy          = "Always"
+                      + name                       = "keycloak-mysql-sso"
+                      + stdin                      = false
+                      + stdin_once                 = false
+                      + termination_message_path   = "/dev/termination-log"
+                      + termination_message_policy = (known after apply)
+                      + tty                        = false
+
+                      + env {
+                          + name  = "KC_BOOTSTRAP_ADMIN_USERNAME"
+                          + value = (sensitive value)
+                        }
+                      + env {
+                          + name  = "KC_BOOTSTRAP_ADMIN_PASSWORD"
+                          + value = (sensitive value)
+                        }
+                      + env {
+                          + name  = "KC_HOSTNAME"
+                          + value = "https://keycloak.uraccess.com"
+                        }
+                      + env {
+                          + name  = "KC_METRICS_ENABLED"
+                          + value = "true"
+                        }
+                      + env {
+                          + name  = "KC_HEALTH_ENABLED"
+                          + value = "true"
+                        }
+                      + env {
+                          + name  = "KC_DB_POOL_MAX_LIFETIME"
+                          + value = "7h50m"
+                        }
+                      + env {
+                          + name  = "KC_DB_POOL_INITIAL_SIZE"
+                          + value = "0"
+                        }
+                      + env {
+                          + name  = "KC_DB_POOL_MIN_SIZE"
+                          + value = "0"
+                        }
+                      + env {
+                          + name  = "KC_DB_POOL_MAX_SIZE"
+                          + value = "100"
+                        }
+                      + env {
+                          + name = "INTERNAL_POD_IP"
+
+                          + value_from {
+                              + field_ref {
+                                  + api_version = "v1"
+                                  + field_path  = "status.podIP"
+                                }
+                            }
+                        }
+                      + env {
+                          + name  = "OPERATING_MODE"
+                          + value = "clustered"
+                        }
+                      + env {
+                          + name  = "KC_DB"
+                          + value = "mysql"
+                        }
+                      + env {
+                          + name  = "KC_DB_URL"
+                          + value = (sensitive value)
+                        }
+                      + env {
+                          + name  = "KC_DB_USER"
+                          + value = (sensitive value)
+                        }
+                      + env {
+                          + name  = "KC_DB_PASSWORD"
+                          + value = (sensitive value)
+                        }
+                      + env {
+                          + name  = "KC_DB_URL_DATABASE"
+                          + value = (sensitive value)
+                        }
+                      + env {
+                          + name  = "KC_DB_URL_HOST"
+                          + value = "192.168.0.4"
+                        }
+                      + env {
+                          + name  = "KC_HTTP_ENABLED"
+                          + value = "true"
+                        }
+                      + env {
+                          + name  = "KC_PROXY_HEADERS"
+                          + value = "xforwarded"
+                        }
+                      + env {
+                          + name  = "KC_HOSTNAME_STRICT"
+                          + value = "true"
+                        }
+
+                      + port {
+                          + container_port = 8080
+                          + protocol       = "TCP"
+                        }
+                      + port {
+                          + container_port = 8778
+                          + protocol       = "TCP"
+                        }
+
+                      + security_context {
+                          + allow_privilege_escalation = true
+                          + privileged                 = false
+                          + read_only_root_filesystem  = false
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+Plan: 2 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  ~ keycloak_deployed                         = [
+      + {},
+    ]
+  ~ secret_manager_keycloak_credentials_setup = (sensitive value)
+```
+
+## Started Keycloak deployment with Terraform.
+```shell
+kubectl logs keycloak-mysql-0 -c keycloak-mysql-sso -n keycloak  
+```
+output:
+```shell
+Changes detected in configuration. Updating the server image.
+Updating the configuration and installing your custom providers, if any. Please wait.
+2026-12-31 09:12:20,311 WARN  [org.keycloak.common.Profile] (build-3) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-31 09:12:36,149 INFO  [io.quarkus.deployment.QuarkusAugmentor] (main) Quarkus augmentation completed in 23730ms
+Server configuration updated and persisted. Run the following command to review the configuration:
+
+	kc.sh show-config
+
+Next time you run the server, just add --optimized to the command to ensure this build is used.
+2026-12-31 09:12:39,284 INFO  [org.keycloak.truststore.TruststoreBuilder] (main) Found the following truststore files in the truststore paths [/var/run/secrets/kubernetes.io/serviceaccount/ca.crt]
+2026-12-31 09:12:41,199 WARN  [org.keycloak.models.sessions.infinispan.InfinispanStickySessionEncoderProviderFactory] (main) The option `shouldAttachRoute` is deprecated and will be removed in a future release. Disable it by setting `spi-sticky-session-encoder--infinispan--should-attach-route` to `false`
+2026-12-31 09:12:49,688 INFO  [org.infinispan.CONTAINER] (main) ISPN000974: Virtual threads support: disabled
+2026-12-31 09:12:50,421 INFO  [io.opentelemetry.api.GlobalOpenTelemetry] (JPA Startup Thread) AutoConfiguredOpenTelemetrySdk found on classpath but automatic configuration is disabled. To enable, run your JVM with -Dotel.java.global-autoconfigure.enabled=true
+2026-12-31 09:12:52,199 INFO  [org.hibernate.orm.jdbc.batch] (JPA Startup Thread) HHH100501: Automatic JDBC statement batching enabled (maximum batch size 32)
+2026-12-31 09:12:52,319 WARNING [io.opentelemetry.usage] (main) OpenTelemetry API usage issue detected. To see more details, enable FINEST logging for io.opentelemetry.usage. Stacktraces are includes to identify the offending call site.
+2026-12-31 09:12:52,488 WARN  [org.keycloak.common.Profile] (executor-thread-1) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-31 09:12:52,778 INFO  [io.quarkus] (main) Keycloak 26.8.4 on JVM (powered by Quarkus 3.40.2) started in 16.428s. Listening on: http://0.0.0.0:8080. Management interface listening on http://0.0.0.0:9000.
+2026-12-31 09:12:52,778 INFO  [io.quarkus] (main) Profile prod activated. 
+2026-12-31 09:12:52,779 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-mysql, keycloak, micrometer, narayana-jta, opentelemetry, rest, rest-jackson, smallrye-context-propagation, smallrye-health, vertx]
+2026-12-31 09:12:53,699 INFO  [org.keycloak.spi.infinispan.impl.embedded.JGroupsConfigurator] (db-index-checker) JGroups JDBC_PING discovery enabled.
+2026-12-31 09:12:53,733 INFO  [org.keycloak.spi.infinispan.impl.embedded.JGroupsConfigurator] (db-index-checker) JGroups Encryption enabled (mTLS).
+2026-12-31 09:12:54,655 INFO  [org.keycloak.jgroups.certificates.CertificateReloadManager] (db-index-checker) Starting JGroups certificate reload manager
+2026-12-31 09:12:55,224 INFO  [org.infinispan.CONTAINER] (db-index-checker) ISPN000556: Starting user marshaller 'org.infinispan.commons.marshall.ImmutableProtoStreamMarshaller'
+2026-12-31 09:12:55,558 INFO  [org.infinispan.CLUSTER] (db-index-checker) ISPN000078: Starting JGroups channel `ISPN` with stack `jdbc-ping`
+2026-12-31 09:12:55,562 INFO  [org.jgroups.JChannel] (db-index-checker) local_addr: 00000000-0000-0000-0000-000000000004(v=16.0.15), name: keycloak-mysql-0-11824
+2026-12-31 09:12:55,572 INFO  [org.jgroups.protocols.FD_SOCK2] (db-index-checker) server listening on *:57800
+2026-12-31 09:12:55,734 INFO  [org.infinispan.CLUSTER] (db-index-checker) ISPN000094: Received new cluster view for channel ISPN: [keycloak-mysql-0-11824(v=16.0.15)|0] (1) [keycloak-mysql-0-11824(v=16.0.15)]
+2026-12-31 09:12:55,737 INFO  [org.keycloak.jgroups.certificates.CertificateReloadManager] (blocking-thread--p3-t2) Reloading JGroups Certificate
+2026-12-31 09:12:55,919 INFO  [org.infinispan.CLUSTER] (db-index-checker) ISPN000079: Channel `ISPN` local address is `keycloak-mysql-0-11824`, physical addresses are `[10.1.1.20:7800]`
+2026-12-31 09:12:56,714 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (db-index-checker) Node name: keycloak-mysql-0-11824, Site name: null, Cluster name: ISPN
+2026-12-31 09:12:56,837 INFO  [org.keycloak.models.workflow.WorkflowsEventListenerFactory] (executor-thread-1) Workflow runner task scheduled: next execution at 21:12:56, then every PT12H
+2026-12-31 09:13:00,154 INFO  [org.keycloak.services.resources.KeycloakApplication] (executor-thread-1) Bootstrap completed in 7.664000 seconds
+```
+
+## Container logs indicate Keycloak started successfully and is listening on port 8080. Access the admin console at `http://localhost:8080` with username `admin` and the password you set in Secret Manager.
+```shell
+kubectl describe pod keycloak-0 -n keycloak 
+```
+output:
+```shell
+kubectl describe pod keycloak-mysql-0 -n keycloak                
+Name:             keycloak-mysql-0
+Namespace:        keycloak
+Priority:         0
+Service Account:  default
+Node:             gke-sse-01-dev-ssenso-n2-standard-sse-c3daa0d4-93rv/10.0.0.217
+Start Time:       Thu, 31 Dec 2026 03:12:07 -0600
+Labels:           app=keycloak-mysql
+                  apps.kubernetes.io/pod-index=0
+                  controller-revision-hash=keycloak-mysql-95c469949
+                  role=keycloak-mysql-backend
+                  statefulset.kubernetes.io/pod-name=keycloak-mysql-0
+                  topology.kubernetes.io/region=us-central1
+                  topology.kubernetes.io/zone=us-central1-c
+Annotations:      cni.projectcalico.org/containerID: cbacf8ee00b00fb8e9a4e43fc4a6fe511d1bd284da1af0ee83c22321550326af
+                  cni.projectcalico.org/podIP: 10.1.1.20/32
+                  cni.projectcalico.org/podIPs: 10.1.1.20/32
+Status:           Running
+IP:               10.1.1.20
+IPs:
+  IP:           10.1.1.20
+Controlled By:  StatefulSet/keycloak-mysql
+Containers:
+  keycloak-mysql-sso:
+    Container ID:  containerd://801411cbd1c7c3ed9c94bbf9237f5ea2d2b13ced405a688f7f53b2e2c854cee8
+    Image:         quay.io/keycloak/keycloak:latest
+    Image ID:      quay.io/keycloak/keycloak@sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165
+    Ports:         8080/TCP, 8778/TCP
+    Host Ports:    0/TCP, 0/TCP
+    Args:
+      start
+    State:          Running
+      Started:      Thu, 31 Dec 2026 03:12:08 -0600
+    Ready:          True
+    Restart Count:  0
+    Environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME:  admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD:  /e>f9T~[H12Lf{8X
+      KC_HOSTNAME:                  https://keycloak.uraccess.com
+      KC_METRICS_ENABLED:           true
+      KC_HEALTH_ENABLED:            true
+      KC_DB_POOL_MAX_LIFETIME:      7h50m
+      KC_DB_POOL_INITIAL_SIZE:      0
+      KC_DB_POOL_MIN_SIZE:          0
+      KC_DB_POOL_MAX_SIZE:          100
+      INTERNAL_POD_IP:               (v1:status.podIP)
+      OPERATING_MODE:               clustered
+      KC_DB:                        mysql
+      KC_DB_URL:                    jdbc:mysql://192.168.0.4:3306/keycloak?connectTimeout=10000&socketTimeout=30000
+      KC_DB_USER:                   keycloak
+      KC_DB_PASSWORD:               X.Fh%8E\97N;5H,3
+      KC_DB_URL_DATABASE:           keycloak
+      KC_DB_URL_HOST:               192.168.0.4
+      KC_HTTP_ENABLED:              true
+      KC_PROXY_HEADERS:             xforwarded
+      KC_HOSTNAME_STRICT:           true
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-xnq4g (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-xnq4g:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  25m   default-scheduler  Successfully assigned keycloak/keycloak-mysql-0 to gke-sse-01-dev-ssenso-n2-standard-sse-c3daa0d4-93rv
+  Normal  Pulling    25m   kubelet            Pulling image "quay.io/keycloak/keycloak:latest"
+  Normal  Pulled     25m   kubelet            Successfully pulled image "quay.io/keycloak/keycloak:latest" in 160ms (160ms including waiting). Image size: 265413055 bytes.
+  Normal  Created    25m   kubelet            Container created
+  Normal  Started    25m   kubelet            Container started
+```
+
+## adding --optimized flag to the command in the container spec and redeploying will start Keycloak in production mode. Check the logs to confirm it is running in prod mode and listening on port 8080. Access the admin console at `http://localhost:8080` with username `admin` and the password you set in Secret Manager.
+```shell
+args = ["start", "--optimized"]
+```

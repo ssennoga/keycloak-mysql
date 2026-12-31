@@ -64,6 +64,35 @@ resource "kubernetes_stateful_set_v1" "keycloak-mysql-sso-deployment" {
             name  = "KC_HOSTNAME"
             value = var.keycloak_kc_hostname_url
           }
+
+          # Optional: enable metrics to watch the pool
+          env {
+            name  = "KC_METRICS_ENABLED"
+            value = "true"
+          }
+          env {
+            name  = "KC_HEALTH_ENABLED"
+            value = "true"
+          }
+          env {
+            # MySQL lifetime (adjust if you changed wait_timeout)
+            name  = "KC_DB_POOL_MAX_LIFETIME"
+            value = "7h50m"
+          }
+
+          # Fixed-size pool (best practice)
+          env {
+            name  = "KC_DB_POOL_INITIAL_SIZE"
+            value = "0"
+          }
+          env {
+            name  = "KC_DB_POOL_MIN_SIZE"
+            value = "0"
+          }
+          env {
+            name  = "KC_DB_POOL_MAX_SIZE"
+            value = "100"
+          }
           env {
             name = "INTERNAL_POD_IP"
             value_from {
@@ -105,6 +134,7 @@ resource "kubernetes_stateful_set_v1" "keycloak-mysql-sso-deployment" {
             name  = "KC_DB_URL_HOST"
             value = var.mysql_database_ip
           }
+
           # For edge TLS termination (Ingress/Load Balancer), run keycloak-mysql over HTTP internally.
           env {
             name  = "KC_HTTP_ENABLED"

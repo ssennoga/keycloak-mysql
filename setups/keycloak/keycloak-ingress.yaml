@@ -1,7 +1,7 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: uraccess-keycloak-service-ingress
+  name: uraccess-keycloak-mysql-service-ingress
   namespace: keycloak
   annotations:
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
@@ -16,6 +16,6 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: keycloak
+                name: keycloak-mysql
                 port:
                   number: 8080

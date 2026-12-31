@@ -174,15 +174,15 @@ output:
 data.google_service_account_access_token.default_sa_access_token: Reading...
 data.google_service_account_access_token.default_sa_access_token: Read complete after 0s [id=projects/-/serviceAccounts/cicd-404@ssensoft-dev.iam.gserviceaccount.com]
 module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_password_secret_name: Reading...
-module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak_admin_username_secret_name: Reading...
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak-bootstrap-admin_password_secret_name: Reading...
 module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_username_secret_name: Reading...
-module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak_admin_password_secret_name: Reading...
 module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_database_secret_name: Reading...
-module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_database_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-keycloak-mysql-database/versions/1]
-module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak_admin_password_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-keycloak-admin-password/versions/2]
-module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_password_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-mysql-password/versions/1]
-module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_username_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-mysql-username/versions/1]
-module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak_admin_username_secret_name: Read complete after 2s [id=projects/819780835284/secrets/uraccess-keycloak-admin-username/versions/1]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak-bootstrap-admin_username_secret_name: Reading...
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_database_secret_name: Read complete after 0s [id=projects/819780835284/secrets/uraccess-keycloak-mysql-database/versions/1]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak-bootstrap-admin_username_secret_name: Read complete after 0s [id=projects/819780835284/secrets/uraccess-keycloak-bootstrap-admin-username/versions/3]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_password_secret_name: Read complete after 0s [id=projects/819780835284/secrets/uraccess-keycloak-mysql-password/versions/1]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak-bootstrap-admin_password_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-keycloak-bootstrap-admin-password/versions/1]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_username_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-keycloak-mysql-username/versions/1]
 
 Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
   + create
@@ -319,16 +319,40 @@ Terraform will perform the following actions:
                       + tty                        = false
 
                       + env {
-                          + name  = "KEYCLOAK_ADMIN"
+                          + name  = "KC_BOOTSTRAP_ADMIN_USERNAME"
                           + value = (sensitive value)
                         }
                       + env {
-                          + name  = "KEYCLOAK_ADMIN_PASSWORD"
+                          + name  = "KC_BOOTSTRAP_ADMIN_PASSWORD"
                           + value = (sensitive value)
                         }
                       + env {
                           + name  = "KC_HOSTNAME"
-                          + value = "https://microcks.uraccess.com"
+                          + value = "https://keycloak.uraccess.com"
+                        }
+                      + env {
+                          + name  = "KC_METRICS_ENABLED"
+                          + value = "true"
+                        }
+                      + env {
+                          + name  = "KC_HEALTH_ENABLED"
+                          + value = "true"
+                        }
+                      + env {
+                          + name  = "KC_DB_POOL_MAX_LIFETIME"
+                          + value = "7h50m"
+                        }
+                      + env {
+                          + name  = "KC_DB_POOL_INITIAL_SIZE"
+                          + value = "0"
+                        }
+                      + env {
+                          + name  = "KC_DB_POOL_MIN_SIZE"
+                          + value = "0"
+                        }
+                      + env {
+                          + name  = "KC_DB_POOL_MAX_SIZE"
+                          + value = "100"
                         }
                       + env {
                           + name = "INTERNAL_POD_IP"
@@ -404,29 +428,28 @@ Terraform will perform the following actions:
 Plan: 2 to add, 0 to change, 0 to destroy.
 
 Changes to Outputs:
-  + keycloak_deployed                         = [
+  ~ keycloak_deployed                         = [
       + {},
     ]
-  + secret_manager_keycloak_credentials_setup = (sensitive value)
+  ~ secret_manager_keycloak_credentials_setup = (sensitive value)
 ```
 ### [Postgresql Deployed](#postgresql-deployed)
 ```shell
 terraform apply -var="google_service_account=cicd-404@ssensoft-dev.iam.gserviceaccount.com" -var="project_id=ssensoft-dev" 
 ```
 ```shell
-terraform apply -var="google_service_account=cicd-404@ssensoft-dev.iam.gserviceaccount.com" -var="project_id=ssensoft-dev" 
 data.google_service_account_access_token.default_sa_access_token: Reading...
 data.google_service_account_access_token.default_sa_access_token: Read complete after 0s [id=projects/-/serviceAccounts/cicd-404@ssensoft-dev.iam.gserviceaccount.com]
-module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak_admin_username_secret_name: Reading...
-module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak_admin_password_secret_name: Reading...
 module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_username_secret_name: Reading...
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak-bootstrap-admin_username_secret_name: Reading...
 module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_password_secret_name: Reading...
 module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_database_secret_name: Reading...
-module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_database_secret_name: Read complete after 0s [id=projects/819780835284/secrets/uraccess-keycloak-mysql-database/versions/1]
-module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak_admin_password_secret_name: Read complete after 0s [id=projects/819780835284/secrets/uraccess-keycloak-admin-password/versions/2]
-module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak_admin_username_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-keycloak-admin-username/versions/1]
-module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_password_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-mysql-password/versions/1]
-module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_username_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-mysql-username/versions/1]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak-bootstrap-admin_password_secret_name: Reading...
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_username_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-keycloak-mysql-username/versions/1]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_database_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-keycloak-mysql-database/versions/1]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.mysql_password_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-keycloak-mysql-password/versions/1]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak-bootstrap-admin_username_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-keycloak-bootstrap-admin-username/versions/3]
+module.secret_manager_keycloak_credentials_setup[0].data.google_secret_manager_secret_version.keycloak-bootstrap-admin_password_secret_name: Read complete after 1s [id=projects/819780835284/secrets/uraccess-keycloak-bootstrap-admin-password/versions/1]
 
 Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
   + create
@@ -563,16 +586,40 @@ Terraform will perform the following actions:
                       + tty                        = false
 
                       + env {
-                          + name  = "KEYCLOAK_ADMIN"
+                          + name  = "KC_BOOTSTRAP_ADMIN_USERNAME"
                           + value = (sensitive value)
                         }
                       + env {
-                          + name  = "KEYCLOAK_ADMIN_PASSWORD"
+                          + name  = "KC_BOOTSTRAP_ADMIN_PASSWORD"
                           + value = (sensitive value)
                         }
                       + env {
                           + name  = "KC_HOSTNAME"
-                          + value = "https://microcks.uraccess.com"
+                          + value = "https://keycloak.uraccess.com"
+                        }
+                      + env {
+                          + name  = "KC_METRICS_ENABLED"
+                          + value = "true"
+                        }
+                      + env {
+                          + name  = "KC_HEALTH_ENABLED"
+                          + value = "true"
+                        }
+                      + env {
+                          + name  = "KC_DB_POOL_MAX_LIFETIME"
+                          + value = "7h50m"
+                        }
+                      + env {
+                          + name  = "KC_DB_POOL_INITIAL_SIZE"
+                          + value = "0"
+                        }
+                      + env {
+                          + name  = "KC_DB_POOL_MIN_SIZE"
+                          + value = "0"
+                        }
+                      + env {
+                          + name  = "KC_DB_POOL_MAX_SIZE"
+                          + value = "100"
                         }
                       + env {
                           + name = "INTERNAL_POD_IP"
@@ -648,10 +695,10 @@ Terraform will perform the following actions:
 Plan: 2 to add, 0 to change, 0 to destroy.
 
 Changes to Outputs:
-  + keycloak_deployed                         = [
+  ~ keycloak_deployed                         = [
       + {},
     ]
-  + secret_manager_keycloak_credentials_setup = (sensitive value)
+  ~ secret_manager_keycloak_credentials_setup = (sensitive value)
 
 Do you want to perform these actions?
   Terraform will perform the actions described above.
@@ -662,8 +709,7 @@ Do you want to perform these actions?
 module.keycloak_deployer[0].kubernetes_service.keycloak-mysql-service: Creating...
 module.keycloak_deployer[0].kubernetes_stateful_set_v1.keycloak-mysql-sso-deployment: Creating...
 module.keycloak_deployer[0].kubernetes_service.keycloak-mysql-service: Creation complete after 0s [id=keycloak/keycloak-mysql]
-module.keycloak_deployer[0].kubernetes_stateful_set_v1.keycloak-mysql-sso-deployment: Still creating... [10s elapsed]
-module.keycloak_deployer[0].kubernetes_stateful_set_v1.keycloak-mysql-sso-deployment: Creation complete after 16s [id=keycloak/keycloak-mysql]
+module.keycloak_deployer[0].kubernetes_stateful_set_v1.keycloak-mysql-sso-deployment: Creation complete after 2s [id=keycloak/keycloak-mysql]
 
 Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
 
@@ -673,63 +719,6 @@ keycloak_deployed = [
   {},
 ]
 secret_manager_keycloak_credentials_setup = <sensitive>
-```
-### [Troubleshooting Startup of Keycloak with Postgresql](#trouble-shoot-startup-keycloak-postgresql)
-```shell
-kubectl logs keycloak-0 -c keycloak-sso -n keycloak
-```
-output:
-```shell
-Updating the configuration and installing your custom providers, if any. Please wait.
-2024-04-27 17:54:16,959 INFO  [io.quarkus.deployment.QuarkusAugmentor] (main) Quarkus augmentation completed in 26962ms
-2024-04-27 17:54:23,167 INFO  [org.keycloak.quarkus.runtime.hostname.DefaultHostnameProvider] (main) Hostname settings: Base URL: https://keycloak.uraccess.com, Hostname: keycloak.uraccess.com, Strict HTTPS: true, Path: /, Strict BackChannel: false, Admin URL: https://keycloak.uraccess.com, Admin: keycloak.uraccess.com, Port: -1, Proxied: true
-2024-04-27 17:54:27,470 WARN  [io.quarkus.agroal.runtime.DataSources] (main) Datasource <default> enables XA but transaction recovery is not enabled. Please enable transaction recovery by setting quarkus.transaction-manager.enable-recovery=true, otherwise data may be lost if the application is terminated abruptly
-2024-04-27 17:54:28,277 WARN  [io.agroal.pool] (agroal-11) Datasource '<default>': Connection to 10.2.3.90:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
-2024-04-27 17:54:28,279 WARN  [org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator] (JPA Startup Thread: keycloak-default) HHH000342: Could not obtain connection to query metadata: org.postgresql.util.PSQLException: Connection to 10.2.3.90:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
-	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:319)
-	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:49)
-	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:247)
-	at org.postgresql.Driver.makeConnection(Driver.java:434)
-	at org.postgresql.Driver.connect(Driver.java:291)
-	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:681)
-	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:229)
-	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:103)
-	at org.postgresql.xa.PGXADataSource.getXAConnection(PGXADataSource.java:49)
-	at org.postgresql.xa.PGXADataSource.getXAConnection(PGXADataSource.java:35)
-	at io.agroal.pool.ConnectionFactory.createConnection(ConnectionFactory.java:232)
-	at io.agroal.pool.ConnectionPool$CreateConnectionTask.call(ConnectionPool.java:536)
-	at io.agroal.pool.ConnectionPool$CreateConnectionTask.call(ConnectionPool.java:517)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	at io.agroal.pool.util.PriorityScheduledExecutor.beforeExecute(PriorityScheduledExecutor.java:75)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1134)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	at java.base/java.lang.Thread.run(Thread.java:833)
-Caused by: java.net.ConnectException: Connection refused
-	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
-	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:672)
-	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
-	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:597)
-	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
-	at java.base/java.net.Socket.connect(Socket.java:633)
-	at org.postgresql.core.PGStream.createSocket(PGStream.java:241)
-	at org.postgresql.core.PGStream.<init>(PGStream.java:98)
-	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:109)
-	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:235)
-	... 17 more
-
-2024-04-27 17:54:29,784 INFO  [org.infinispan.SERVER] (keycloak-cache-init) ISPN005054: Native IOUring transport not available, using NIO instead: io.netty.incubator.channel.uring.IOUring
-2024-04-27 17:54:29,863 WARN  [org.infinispan.PERSISTENCE] (keycloak-cache-init) ISPN000554: jboss-marshalling is deprecated and planned for removal
-2024-04-27 17:54:30,109 WARN  [io.quarkus.vertx.http.runtime.VertxHttpRecorder] (main) The X-Forwarded-* and Forwarded headers will be considered when determining the proxy address. This configuration can cause a security issue as clients can forge requests and send a forwarded header that is not overwritten by the proxy. Please consider use one of these headers just to forward the proxy address in requests.
-2024-04-27 17:54:30,160 INFO  [org.keycloak.broker.provider.AbstractIdentityProviderMapper] (main) Registering class org.keycloak.broker.provider.mappersync.ConfigSyncEventListener
-2024-04-27 17:54:30,222 WARN  [org.infinispan.CONFIG] (keycloak-cache-init) ISPN000569: Unable to persist Infinispan internal caches as no global state enabled
-2024-04-27 17:54:30,281 INFO  [org.infinispan.CONTAINER] (keycloak-cache-init) ISPN000556: Starting user marshaller 'org.infinispan.jboss.marshalling.core.JBossUserMarshaller'
-2024-04-27 17:54:32,264 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (main) Node name: node_673896, Site name: null
-2024-04-27 17:54:32,297 WARN  [io.agroal.pool] (agroal-11) Datasource '<default>': Connection to 10.2.3.90:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
-2024-04-27 17:54:32,549 ERROR [org.keycloak.quarkus.runtime.cli.ExecutionExceptionHandler] (main) ERROR: Failed to start server in (development) mode
-2024-04-27 17:54:32,550 ERROR [org.keycloak.quarkus.runtime.cli.ExecutionExceptionHandler] (main) ERROR: Failed to obtain JDBC connection
-2024-04-27 17:54:32,552 ERROR [org.keycloak.quarkus.runtime.cli.ExecutionExceptionHandler] (main) ERROR: Connection to 10.2.3.90:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
-2024-04-27 17:54:32,552 ERROR [org.keycloak.quarkus.runtime.cli.ExecutionExceptionHandler] (main) ERROR: Connection refused
-2024-04-27 17:54:32,553 ERROR [org.keycloak.quarkus.runtime.cli.ExecutionExceptionHandler] (main) For more details run the same command passing the '--verbose' option. Also you can use '--help' to see the details about the usage of the particular command
 ```
 ### [Mysql Startup](#mysql-startup)
 ```shell
@@ -831,45 +820,36 @@ output:
 ```shell       
 Changes detected in configuration. Updating the server image.
 Updating the configuration and installing your custom providers, if any. Please wait.
-2026-12-30 09:08:41,208 WARN  [org.keycloak.common.Profile] (build-2) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
-2026-12-30 09:08:56,794 INFO  [io.quarkus.deployment.QuarkusAugmentor] (main) Quarkus augmentation completed in 23034ms
+2026-12-31 09:12:20,311 WARN  [org.keycloak.common.Profile] (build-3) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-31 09:12:36,149 INFO  [io.quarkus.deployment.QuarkusAugmentor] (main) Quarkus augmentation completed in 23730ms
 Server configuration updated and persisted. Run the following command to review the configuration:
 
 	kc.sh show-config
 
 Next time you run the server, just add --optimized to the command to ensure this build is used.
-2026-12-30 09:09:00,010 INFO  [org.keycloak.truststore.TruststoreBuilder] (main) Found the following truststore files in the truststore paths [/var/run/secrets/kubernetes.io/serviceaccount/ca.crt]
-2026-12-30 09:09:01,973 WARN  [org.keycloak.models.sessions.infinispan.InfinispanStickySessionEncoderProviderFactory] (main) The option `shouldAttachRoute` is deprecated and will be removed in a future release. Disable it by setting `spi-sticky-session-encoder--infinispan--should-attach-route` to `false`
-2026-12-30 09:09:10,515 INFO  [org.infinispan.CONTAINER] (main) ISPN000974: Virtual threads support: disabled
-2026-12-30 09:09:11,114 INFO  [io.opentelemetry.api.GlobalOpenTelemetry] (JPA Startup Thread) AutoConfiguredOpenTelemetrySdk found on classpath but automatic configuration is disabled. To enable, run your JVM with -Dotel.java.global-autoconfigure.enabled=true
-2026-12-30 09:09:12,866 INFO  [org.hibernate.orm.jdbc.batch] (JPA Startup Thread) HHH100501: Automatic JDBC statement batching enabled (maximum batch size 32)
-2026-12-30 09:09:12,951 WARN  [org.keycloak.common.Profile] (main) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
-2026-12-30 09:09:15,740 WARN  [liquibase.changelog.DatabaseChangeLog] (main) Due to mysql SQL limitations, modifyDataType will lose primary key/autoincrement/not null/comment settings explicitly redefined in the change. Use <sql> or <modifySql> to re-specify all configuration if this is the case
-2026-12-30 09:09:15,741 WARN  [liquibase.changelog.DatabaseChangeLog] (main) Due to mysql SQL limitations, setNullable will lose primary key/autoincrement/not null/comment settings explicitly redefined in the change. Use <sql> or <modifySql> to re-specify all configuration if this is the case
-2026-12-30 09:09:15,785 INFO  [org.keycloak.quarkus.runtime.storage.database.liquibase.QuarkusJpaUpdaterProvider] (main) Initializing database schema. Using changelog META-INF/jpa-changelog-master.xml
-2026-12-30 09:09:16,125 WARN  [liquibase.changelog.DatabaseChangeLog] (main) Due to mysql SQL limitations, modifyDataType will lose primary key/autoincrement/not null/comment settings explicitly redefined in the change. Use <sql> or <modifySql> to re-specify all configuration if this is the case
-2026-12-30 09:09:16,126 WARN  [liquibase.changelog.DatabaseChangeLog] (main) Due to mysql SQL limitations, setNullable will lose primary key/autoincrement/not null/comment settings explicitly redefined in the change. Use <sql> or <modifySql> to re-specify all configuration if this is the case
-2026-12-30 09:09:16,322 WARN  [liquibase.changelog.DatabaseChangeLog] (main) Due to mysql SQL limitations, modifyDataType will lose primary key/autoincrement/not null/comment settings explicitly redefined in the change. Use <sql> or <modifySql> to re-specify all configuration if this is the case
-2026-12-30 09:09:16,323 WARN  [liquibase.changelog.DatabaseChangeLog] (main) Due to mysql SQL limitations, setNullable will lose primary key/autoincrement/not null/comment settings explicitly redefined in the change. Use <sql> or <modifySql> to re-specify all configuration if this is the case
-2026-12-30 09:09:55,612 INFO  [org.keycloak.spi.infinispan.impl.embedded.JGroupsConfigurator] (main) JGroups JDBC_PING discovery enabled.
-2026-12-30 09:09:56,493 INFO  [org.keycloak.spi.infinispan.impl.embedded.JGroupsConfigurator] (main) JGroups Encryption enabled (mTLS).
-2026-12-30 09:09:57,668 INFO  [org.keycloak.jgroups.certificates.CertificateReloadManager] (main) Starting JGroups certificate reload manager
-2026-12-30 09:09:58,156 INFO  [org.infinispan.CONTAINER] (main) ISPN000556: Starting user marshaller 'org.infinispan.commons.marshall.ImmutableProtoStreamMarshaller'
-2026-12-30 09:09:58,593 INFO  [org.infinispan.CLUSTER] (main) ISPN000078: Starting JGroups channel `ISPN` with stack `jdbc-ping`
-2026-12-30 09:09:58,596 INFO  [org.jgroups.JChannel] (main) local_addr: 00000000-0000-0000-0000-000000000001(v=16.0.15), name: keycloak-mysql-0-29793
-2026-12-30 09:09:58,637 INFO  [org.jgroups.protocols.FD_SOCK2] (main) server listening on *:57800
-2026-12-30 09:09:58,781 INFO  [org.infinispan.CLUSTER] (main) ISPN000094: Received new cluster view for channel ISPN: [keycloak-mysql-0-29793(v=16.0.15)|0] (1) [keycloak-mysql-0-29793(v=16.0.15)]
-2026-12-30 09:09:58,785 INFO  [org.keycloak.jgroups.certificates.CertificateReloadManager] (blocking-thread--p3-t2) Reloading JGroups Certificate
-2026-12-30 09:09:58,885 INFO  [org.infinispan.CLUSTER] (main) ISPN000079: Channel `ISPN` local address is `keycloak-mysql-0-29793`, physical addresses are `[10.1.1.17:7800]`
-2026-12-30 09:09:59,578 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (main) Node name: keycloak-mysql-0-29793, Site name: null, Cluster name: ISPN
-2026-12-30 09:09:59,590 WARN  [org.keycloak.infinispan.health.impl.JdbcPingClusterHealthImpl] (main) Unable to check the cluster health because no coordinator has been found.
-2026-12-30 09:10:00,257 INFO  [org.keycloak.models.workflow.WorkflowsEventListenerFactory] (main) Workflow runner task scheduled: next execution at 21:10, then every PT12H
-2026-12-30 09:10:00,422 INFO  [org.keycloak.services] (main) KC-SERVICES0050: Initializing master realm
-2026-12-30 09:10:04,687 INFO  [org.keycloak.services] (main) KC-SERVICES0077: Created temporary admin user with username admin
-2026-12-30 09:10:05,024 INFO  [org.keycloak.services.resources.KeycloakApplication] (main) Bootstrap completed in 52.071000 seconds
-2026-12-30 09:10:05,234 INFO  [io.quarkus] (main) Keycloak 26.8.4 on JVM (powered by Quarkus 3.40.2) started in 68.205s. Listening on: http://0.0.0.0:8080
-2026-12-30 09:10:05,234 INFO  [io.quarkus] (main) Profile prod activated. 
-2026-12-30 09:10:05,235 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-mysql, keycloak, narayana-jta, opentelemetry, rest, rest-jackson, smallrye-context-propagation, vertx]
+2026-12-31 09:12:39,284 INFO  [org.keycloak.truststore.TruststoreBuilder] (main) Found the following truststore files in the truststore paths [/var/run/secrets/kubernetes.io/serviceaccount/ca.crt]
+2026-12-31 09:12:41,199 WARN  [org.keycloak.models.sessions.infinispan.InfinispanStickySessionEncoderProviderFactory] (main) The option `shouldAttachRoute` is deprecated and will be removed in a future release. Disable it by setting `spi-sticky-session-encoder--infinispan--should-attach-route` to `false`
+2026-12-31 09:12:49,688 INFO  [org.infinispan.CONTAINER] (main) ISPN000974: Virtual threads support: disabled
+2026-12-31 09:12:50,421 INFO  [io.opentelemetry.api.GlobalOpenTelemetry] (JPA Startup Thread) AutoConfiguredOpenTelemetrySdk found on classpath but automatic configuration is disabled. To enable, run your JVM with -Dotel.java.global-autoconfigure.enabled=true
+2026-12-31 09:12:52,199 INFO  [org.hibernate.orm.jdbc.batch] (JPA Startup Thread) HHH100501: Automatic JDBC statement batching enabled (maximum batch size 32)
+2026-12-31 09:12:52,319 WARNING [io.opentelemetry.usage] (main) OpenTelemetry API usage issue detected. To see more details, enable FINEST logging for io.opentelemetry.usage. Stacktraces are includes to identify the offending call site.
+2026-12-31 09:12:52,488 WARN  [org.keycloak.common.Profile] (executor-thread-1) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-31 09:12:52,778 INFO  [io.quarkus] (main) Keycloak 26.8.4 on JVM (powered by Quarkus 3.40.2) started in 16.428s. Listening on: http://0.0.0.0:8080. Management interface listening on http://0.0.0.0:9000.
+2026-12-31 09:12:52,778 INFO  [io.quarkus] (main) Profile prod activated. 
+2026-12-31 09:12:52,779 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-mysql, keycloak, micrometer, narayana-jta, opentelemetry, rest, rest-jackson, smallrye-context-propagation, smallrye-health, vertx]
+2026-12-31 09:12:53,699 INFO  [org.keycloak.spi.infinispan.impl.embedded.JGroupsConfigurator] (db-index-checker) JGroups JDBC_PING discovery enabled.
+2026-12-31 09:12:53,733 INFO  [org.keycloak.spi.infinispan.impl.embedded.JGroupsConfigurator] (db-index-checker) JGroups Encryption enabled (mTLS).
+2026-12-31 09:12:54,655 INFO  [org.keycloak.jgroups.certificates.CertificateReloadManager] (db-index-checker) Starting JGroups certificate reload manager
+2026-12-31 09:12:55,224 INFO  [org.infinispan.CONTAINER] (db-index-checker) ISPN000556: Starting user marshaller 'org.infinispan.commons.marshall.ImmutableProtoStreamMarshaller'
+2026-12-31 09:12:55,558 INFO  [org.infinispan.CLUSTER] (db-index-checker) ISPN000078: Starting JGroups channel `ISPN` with stack `jdbc-ping`
+2026-12-31 09:12:55,562 INFO  [org.jgroups.JChannel] (db-index-checker) local_addr: 00000000-0000-0000-0000-000000000004(v=16.0.15), name: keycloak-mysql-0-11824
+2026-12-31 09:12:55,572 INFO  [org.jgroups.protocols.FD_SOCK2] (db-index-checker) server listening on *:57800
+2026-12-31 09:12:55,734 INFO  [org.infinispan.CLUSTER] (db-index-checker) ISPN000094: Received new cluster view for channel ISPN: [keycloak-mysql-0-11824(v=16.0.15)|0] (1) [keycloak-mysql-0-11824(v=16.0.15)]
+2026-12-31 09:12:55,737 INFO  [org.keycloak.jgroups.certificates.CertificateReloadManager] (blocking-thread--p3-t2) Reloading JGroups Certificate
+2026-12-31 09:12:55,919 INFO  [org.infinispan.CLUSTER] (db-index-checker) ISPN000079: Channel `ISPN` local address is `keycloak-mysql-0-11824`, physical addresses are `[10.1.1.20:7800]`
+2026-12-31 09:12:56,714 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (db-index-checker) Node name: keycloak-mysql-0-11824, Site name: null, Cluster name: ISPN
+2026-12-31 09:12:56,837 INFO  [org.keycloak.models.workflow.WorkflowsEventListenerFactory] (executor-thread-1) Workflow runner task scheduled: next execution at 21:12:56, then every PT12H
+2026-12-31 09:13:00,154 INFO  [org.keycloak.services.resources.KeycloakApplication] (executor-thread-1) Bootstrap completed in 7.664000 seconds
 ```
 
 ### [Inspect the Mounts](#inspect-mounts)

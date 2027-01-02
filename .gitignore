@@ -1,0 +1,13 @@
+/keycloak-mysql.iml
+/.terraform.lock.hcl
+/.idea/misc.xml
+/.idea/vcs.xml
+/.terraform/providers/registry.terraform.io/hashicorp/kubernetes/2.38.0/darwin_amd64/LICENSE.txt
+/.terraform/modules/modules.json
+/.idea/modules.xml
+/.terraform/terraform.tfstate
+/.terraform/providers/registry.terraform.io/hashicorp/google-beta/3.64.0/darwin_amd64/terraform-provider-google-beta_v3.64.0_x5
+/.terraform/providers/registry.terraform.io/hashicorp/google/3.64.0/darwin_amd64/terraform-provider-google_v3.64.0_x5
+/.terraform/providers/registry.terraform.io/hashicorp/helm/2.8.0/darwin_amd64/terraform-provider-helm_v2.8.0_x5
+/.terraform/providers/registry.terraform.io/hashicorp/http/3.2.1/darwin_amd64/terraform-provider-http_v3.2.1_x5
+/.terraform/providers/registry.terraform.io/hashicorp/kubernetes/2.38.0/darwin_amd64/terraform-provider-kubernetes_v2.38.0_x5

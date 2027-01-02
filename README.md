@@ -433,7 +433,7 @@ Changes to Outputs:
     ]
   ~ secret_manager_keycloak_credentials_setup = (sensitive value)
 ```
-### [Postgresql Deployed](#postgresql-deployed)
+### [Mysql Deployed](#mysql-deployed)
 ```shell
 terraform apply -var="google_service_account=cicd-404@ssensoft-dev.iam.gserviceaccount.com" -var="project_id=ssensoft-dev" 
 ```
@@ -722,12 +722,11 @@ secret_manager_keycloak_credentials_setup = <sensitive>
 ```
 ### [Mysql Startup](#mysql-startup)
 ```shell
-keycloak % kubectl get svc -n keycloak
+kubectl get svc -n keycloak
 ```
 output:
 ```shell                               
 NAME             TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
-keycloak         ClusterIP   10.2.6.249    <none>        8080/TCP   232d
 keycloak-mysql   ClusterIP   10.2.14.189   <none>        8080/TCP   72m
 ```
 Check Mysql:
@@ -776,7 +775,6 @@ output:
 
 ```shell        
 NAME             TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
-keycloak         ClusterIP   10.2.6.249    <none>        8080/TCP   232d
 keycloak-mysql   ClusterIP   10.2.14.189   <none>        8080/TCP   72m
 ```
 

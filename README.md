@@ -766,7 +766,7 @@ pvc-8cd1846e-d773-45c1-a0a7-112c063445e3   10Gi       RWO            Delete     
 kubectl get pods -n keycloak                                      
 ```
 
-### [Identifying Mysql Cluster IP to Use for Keycloak to Connect in case it is running as a container](#identify-keycloak-mysql-cluster-ip)
+### [Find Mysql Cluster IP to Use for Keycloak to Connect to if it is running as a container](#identify-keycloak-mysql-cluster-ip)
 ```shell
 kubectl get svc -n keycloak
 ```

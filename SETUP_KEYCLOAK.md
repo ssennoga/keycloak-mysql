@@ -97,3 +97,8 @@ environment:
   KC_METRICS_ENABLED: "true"
   KC_HEALTH_ENABLED: "true"
 ```
+### If you are running MySQL in a Cloud SQL instance, you may want to run the following in your MySQL Cloud SQL instance to create the Keycloak database:
+- Create the db;
+```sql
+CREATE DATABASE keycloak CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```

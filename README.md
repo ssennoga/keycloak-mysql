@@ -77,12 +77,12 @@ The following configuration options are supported:
 ```shell
 terraform init \
     -backend-config="bucket=${project_id_prefix}-${ENVIRONMENT}-state-tf" \
-    -backend-config="prefix=deploy/keycloak"
+    -backend-config="prefix=deployments/keycloak-mysql"
 ```
 ```shell
 terraform init \
     -backend-config="bucket=ssensoft-dev-state-tf" \
-    -backend-config="prefix=deploy/keycloak"
+    -backend-config="prefix=deployments/keycloak-mysql"
 ```
 
 ### [Initialize specific remote backend states](#initialize-with-specific-remote-backend-states)
@@ -134,7 +134,7 @@ commands will detect it and remind you to do so if necessary.
 ```shell
 terraform init \
     -backend-config="bucket=ssensoft-dev-state-tf" \
-    -backend-config="prefix=deploy/keycloak"
+    -backend-config="prefix=deployments/keycloak-mysql"
 ```
 - Switch from one backend to another in the same shell run command below otherwise you get an error.
   If you wish to store the current configuration with no changes to the state, use
@@ -146,7 +146,7 @@ terraform init \
 ```shell
 terraform init -reconfigure \
     -backend-config="bucket=ssensoft-dev-state-tf" \
-    -backend-config="prefix=deploy/keycloak"
+    -backend-config="prefix=deployments/keycloak-mysql"
 ```
 
 ### Migrating state
@@ -733,41 +733,11 @@ keycloak-mysql   ClusterIP   10.2.14.189   <none>        8080/TCP   72m
 Check Mysql:
 ```shell
  kubectl logs keycloak-mysql-0 -c keycloak-mysql-sso -n keycloak 
-```
-output:
+
 ```shell
 keycloak % kubectl describe pod keycloak-mysql-0 -n keycloak
 ```
-output:
-```shell
-Warning: Can't detect memory limit from cgroups
-Warning: Can't detect number of CPU cores from cgroups
-waiting for server to start........LOG:  redirecting log output to logging collector process
-HINT:  Future log output will appear in directory "pg_log".
-... done
-server started
-/var/run/postgresql:5432 - accepting connections
-=> sourcing /usr/share/container-scripts/postgresql/start/set_passwords.sh ...
-ALTER ROLE
-waiting for server to shut down....... done
-server stopped
-Starting server...
-LOG:  redirecting log output to logging collector process
-HINT:  Future log output will appear in directory "pg_log".
-```
 
-```shell
- Warning  Unhealthy  45m (x21 over 48m)  kubelet  Readiness probe errored: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: no such file or directory"
-  Warning  Unhealthy  44m (x7 over 49m)   kubelet  Liveness probe failed: dial tcp 10.1.0.9:5432: i/o timeout
-  Normal   Started    39m (x3 over 89m)   kubelet  Started container keycloak-postgresql
-  Warning  Unhealthy  29m (x9 over 38m)   kubelet  (combined from similar events): Readiness probe failed: sh: cannot set terminal process group (-1): Inappropriate ioctl for device
-sh: no job control in this shell
-  Normal   Pulled     24m (x9 over 89m)     kubelet  Container image "centos/postgresql-95-centos7:latest" already present on machine
-  Warning  BackOff    9m30s (x54 over 37m)  kubelet  Back-off restarting failed container keycloak-postgresql in pod postgresql-0_keycloak(1cb364ce-9d4c-4161-b169-cf24cee8e000)
-  Warning  Unhealthy  23s (x74 over 42m)    kubelet  Readiness probe errored: command "/bin/sh -i -c psql 127.0.0.1 -U keycloak -q -d keycloak -c SELECT 1" timed out
-keycloak % kubectl get svc -n keycloak
-
-```
 ### [Terminating Pod](#terminating-pods)
 Whenever you bring down deployments in terraform, check kubernetes to make sure everything is terminated before you stand up the system again otherwise it will have conflicts especially when there ports being used, etc. Use command below:
 ```shell
@@ -854,7 +824,7 @@ Next time you run the server, just add --optimized to the command to ensure this
 
 ### [Inspect the Mounts](#inspect-mounts)
 ```shell
-kubectl exec -it keycloak-0 -c keycloak-sso -n keycloak -- cat /opt/keycloak/data/import/microcks-realm-sample.json
+kubectl exec -it keycloak-mysql-0 -c keycloak-mysql-sso -n keycloak -- cat /opt/keycloak/data/import/microcks-realm-sample.json
 {
   "id": "microcks",
   "realm": "microcks",
@@ -889,7 +859,7 @@ kubectl exec -it keycloak-0 -c keycloak-sso -n keycloak -- cat /opt/keycloak/dat
 ```shell
 terraform init \ 
     -backend-config="bucket=ssensoft-dev-state-tf" \
-    -backend-config="prefix=deploy/keycloak-mysql"  
+    -backend-config="prefix=deployments/keycloak-mysql"  
     ```
 output: 
     
